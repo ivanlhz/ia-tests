@@ -36,6 +36,9 @@ OJO comparabilidad:
   parte del harness, no del modelo. Anotar tokens de entrada por separado.
 - El auto-review de Codex corre como sesión aparte y también consume (exp. 1).
 
+Los artefactos y evidencias de este experimento viven en `tests\open-design\`
+(un subdirectorio por agente/modelo, como en `tests\landing\`).
+
 ## Reglas por pasada
 
 1. **Un proyecto OD nuevo por pasada** (nada de reusar proyectos: el cwd es la

@@ -27,13 +27,16 @@ reglas y calibración cuota-dólares en [`PROTOCOL.md`](PROTOCOL.md).
 ## Estructura
 
 ```
-prompt.md        La spec congelada de la tarea (se pega íntegra, sin editar)
-PROTOCOL.md      Reglas del experimento 1 + checklist de fidelidad + resultados
-PROTOCOL-OD.md   Protocolo del experimento 2 (varios modelos vía Open Design)
-measure.py       Medición read-only desde los logs de Claude Code y Codex
-Claude/          Código generado por cada modelo de Anthropic (un dir por pasada)
-OpenAI/          Código generado por cada modelo de OpenAI (un dir por pasada)
+PROTOCOL.md               Reglas del experimento 1 + checklist + resultados
+PROTOCOL-OD.md            Protocolo del experimento 2 (vía Open Design)
+measure.py                Medición read-only desde los logs de Claude Code y Codex
+tests/landing/prompt.md   La spec congelada de la tarea (se pega íntegra, sin editar)
+tests/landing/Claude/     Código generado por cada modelo de Anthropic
+tests/landing/OpenAI/     Código generado por cada modelo de OpenAI
 ```
+
+Cada experimento vive en su directorio bajo `tests/`; el del experimento 2
+(Open Design) tendrá el suyo con la misma estructura.
 
 El código de cada directorio es EXACTAMENTE lo que entregó el modelo, sin
 retoques posteriores: es la evidencia del experimento.

@@ -6,8 +6,9 @@ lanzada con distintos modelos y herramientas, y con qué calidad de resultado.
 ## Reglas por pasada
 
 1. **Una sesión nueva por pasada**, siempre desde el directorio del modelo
-   (p. ej. `tests\landing\Claude\Fable 5` o `tests\landing\OpenAI\GPT 5.6 SOL`).
-   Nada más en esa sesión.
+   (p. ej. `tests\landing\Claude\Fable 5 - HIGH` o
+   `tests\landing\OpenAI\GPT 5.6 SOL`). El sufijo del directorio indica el
+   nivel de razonamiento de la pasada. Nada más en esa sesión.
 2. **El prompt es `prompt.md`, pegado íntegro y sin editar.** Si hay que
    corregir al modelo después, se apunta en la columna "intervenciones"
    (cada corrección también consume tokens y ES parte del resultado).

@@ -1,4 +1,4 @@
-# Protocolo del experimento — misma tarea, distintos harness/modelos
+# Protocolo del experimento 1: misma tarea, distintos harness/modelos
 
 Objetivo: medir cuántos tokens consume la misma tarea (landing `prompt.md`)
 lanzada con distintos modelos y herramientas, y con qué calidad de resultado.

@@ -1,4 +1,4 @@
-# Protocolo experimento 2 — varios modelos vía Open Design
+# Protocolo experimento 2: varios modelos vía Open Design
 
 Extiende `PROTOCOL.md` (experimento 1). Objetivo: misma spec de diseño lanzada
 a varios modelos a través de Open Design (`2026\tools\open-design`), midiendo

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.mypy_cache/
+*.tsbuildinfo
+.env
+.agents/

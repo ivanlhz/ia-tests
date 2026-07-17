@@ -27,7 +27,7 @@ choice itself is scored, not dictated.
 
 Moonshot exposes an endpoint compatible with Anthropic's Messages API, so K3 is
 launched with the Claude Code binary pointed at a different backend. See
-`tests\bakery\Moonshot\Kimi K3 - MAX\SETUP.md`.
+`tests\bakery\Moonshot\SETUP-kimi.md`.
 
 Good consequence: its logs land in `~\.claude\projects` like any other session,
 so `measure.py` ingests them with no structural change (only `kimi-k3` was added
@@ -88,7 +88,12 @@ Anthropic's 1,25x/2x), so `measure.py` bills writes at flat input price.
      experiments.
 2. **The input is `brief.md` pasted whole + `reference.jpg` attached.** No
    edits, no added verbal context. All three models have native vision.
-3. **Same starting point**: empty directory (the model does the scaffold).
+3. **Same starting point**: empty build directory (the model does the scaffold).
+   No experiment meta (SETUP, protocol, notes) may sit in the build cwd — a
+   model that explores its cwd would read it and learn it's being benchmarked,
+   and since only one model's dir would carry such a file it's a confound.
+   Kimi's dir unavoidably carries `.claude/` for routing (Fable's doesn't need
+   it); that residual asymmetry is noted, but nothing else belongs there.
 4. **Effort max on all three.** On Kimi you have to confirm the flag is honored
    (see "Open questions").
 5. Post-generation corrections = interventions. They're counted and measured.

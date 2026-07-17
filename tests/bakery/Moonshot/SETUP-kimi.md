@@ -32,14 +32,18 @@ write the `~/.claude/projects` JSONL that `measure.py` reads. Use the CLI.
 1. API key from https://platform.kimi.ai
 2. Note the **Moonshot account balance** (the check against the `$` that
    `measure.py` computes)
-3. `cd` into this directory. The whole session happens here: `measure.py`
-   filters by `cwd`, so launching from anywhere else invalidates the measurement.
+3. `cd` into the **`Kimi K3 - MAX/` build directory** (NOT the `Moonshot/`
+   directory this doc lives in). The whole session happens there: `measure.py`
+   filters by `cwd`, so launching from anywhere else invalidates the
+   measurement. That directory holds ONLY `.claude/` — no experiment meta the
+   model could read and learn it's being benchmarked (this doc used to sit
+   there; it was moved out for exactly that reason).
 
 ## Launch
 
-The config lives in `.claude/settings.json` (in this same directory), so
-**nothing has to be exported by hand**. Claude Code does not read `.env` files;
-the native equivalent is the `env` block in settings, and it's scoped to this
+The config lives in `Kimi K3 - MAX/.claude/settings.json`, so **nothing has to
+be exported by hand**. Claude Code does not read `.env` files; the native
+equivalent is the `env` block in settings, and it's scoped to that build
 directory: Kimi's config can't contaminate the Fable run.
 
 File split, which matters because **this repo is public**:
@@ -51,14 +55,14 @@ File split, which matters because **this repo is public**:
 
 `settings.local.json` has higher precedence and merges over the shared one.
 
-A single prior step:
+A single prior step, run from inside the `Kimi K3 - MAX/` build directory:
 
 ```powershell
 copy .claude\settings.local.json.example .claude\settings.local.json
 # edit it and put the key from https://platform.kimi.ai
 ```
 
-And from then on, from THIS directory:
+And from then on, from that same `Kimi K3 - MAX/` directory:
 
 ```powershell
 claude --safe-mode

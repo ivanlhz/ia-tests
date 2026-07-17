@@ -195,9 +195,14 @@ Kimi cwd; screenshots on file):
 
 Still open:
 
-- [ ] Does the Moonshot endpoint report `cache_creation_input_tokens`? If not,
-      Kimi's `cache_write` column comes out at 0 and the cost is underestimated.
-      Check after the real build run (the "hi" session is too small to tell).
+- [x] Does the Moonshot endpoint report `cache_creation_input_tokens`? **NO.**
+      All Kimi sessions show `cache_write = 0` in both `measure.py` and Claude
+      Code's `/usage`. But Moonshot bills the writes anyway: the clean build
+      (`3c43ca3b`) is $1.75 by tokens (measure.py) vs **~$4.16 real** on the
+      Moonshot bill (Total Consumption 4.34 − 0.17855 pre-build baseline).
+      **measure.py underestimates Kimi ~2.4×.** For any third-party
+      Anthropic-compatible endpoint, trust the provider's bill, not the
+      token-derived `$` — cache writes are billed but not logged.
 - [x] **Vision: works.** In a throwaway session K3 described `reference.jpg` in
       detail (DOM CAKE, the dripping-icing wave divider, pink/raspberry/mint
       palette, 2500 руб prices, all 7 sections). The Moonshot endpoint receives
@@ -214,8 +219,11 @@ Still open:
 
 ## Results
 
-| Date | Harness | Model | Comparison | Tokens out | $ measure.py | Real $? | Δ quota | €/task | Time | Interventions | Closed /22 | Open /25 | Notes |
+Session ids: Fable `fdec6945`, Kimi build `3c43ca3b` (throwaways `4b6645ef`
+hi+vision, `68507bbc` contaminated partial — exclude), Codex `523290af`.
+
+| Date | Harness | Model | Comparison | Tokens out | $ measure.py | Real $? | Δ quota | €/task | Time (wall/API) | Interventions | Closed /22 | Open /25 | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | Claude Code | claude-fable-5 | model | | | No (API eq.) | | | | | | | |
-| | Claude Code | kimi-k3 | model | | | **Yes** | n/a | | | | | | |
-| | Codex | gpt-5.6-sol | harness+model | | | No (API eq.) | | | | | | | |
+| 2026-07-17 | Claude Code | claude-fable-5 | model | 227,596 | $35.09 | No (API eq.) | TBD (Fable weekly %) | TBD | 2h59m / 59m | TBD | TBD | TBD | 3035 lines added. Huge output, ~4× the others. --safe-mode |
+| 2026-07-17 | Claude Code | kimi-k3 | model | 57,324 | $1.75 (undercount) | **~$4.16 real** | n/a | ~4.16 $ (Moonshot) | 2h56m / 41m | TBD | TBD | TBD | 1188 lines. cache_write unreported → measure.py ~2.4× low. --safe-mode |
+| 2026-07-17 | Codex | gpt-5.6-sol | harness+model | 57,784 (+16,259 reasoning) | $9.59 | No (API eq.) | 5h 8.0%; weekly Δ TBD | TBD | — | TBD | TBD | TBD | reasoning max confirmed, Agents.md none. auto-review row not seen yet — recheck |

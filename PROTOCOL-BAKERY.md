@@ -20,8 +20,13 @@ choice itself is scored, not dictated.
 | Dir | Harness | Model | Effort | Billing |
 |---|---|---|---|---|
 | `tests\bakery\Claude\Fable 5 - MAX` | Claude Code | claude-fable-5 | max | Subscription (Max 20x) |
-| `tests\bakery\OpenAI\GPT 5.6 SOL - MAX` | Codex | gpt-5.6-sol | max | Subscription (Plus) |
+| `tests\bakery\OpenAI\GPT 5.6 SOL - MAX` | Codex | gpt-5.6-sol | xhigh (= "max") | Subscription (Plus) |
 | `tests\bakery\Moonshot\Kimi K3 - MAX` | Claude Code | kimi-k3 | max (to verify) | **Paid API (real €)** |
+
+Setup per model: `tests\bakery\Moonshot\SETUP-kimi.md` (Kimi) and
+`tests\bakery\OpenAI\SETUP-codex.md` (Sol). Codex's effort scale tops at
+`xhigh`, so that's Sol's "MAX"; and the Sol run is NOT isolated like the two
+`--safe-mode` Claude runs (it's the realistic harness+model arm — see its setup).
 
 ### Kimi K3 runs INSIDE Claude Code
 

@@ -188,13 +188,14 @@ Still open:
 - [ ] Does the Moonshot endpoint report `cache_creation_input_tokens`? If not,
       Kimi's `cache_write` column comes out at 0 and the cost is underestimated.
       Check after the real build run (the "hi" session is too small to tell).
-- [ ] **Vision.** The pre-flight was text-only. Before the real run, attach
-      `reference.jpg` and have K3 describe the design. If it can't, the endpoint
-      isn't receiving the image and the whole image+brief premise is void. Do
-      this in a **throwaway session, NOT the build session** — the build session
-      must start with brief+image and nothing before it. Either a short session
-      in this cwd (delete/ignore its log afterwards) or a copy of this directory
-      —`.claude` included, or routing won't apply—in a temp dir outside the repo.
+- [x] **Vision: works.** In a throwaway session K3 described `reference.jpg` in
+      detail (DOM CAKE, the dripping-icing wave divider, pink/raspberry/mint
+      palette, 2500 руб prices, all 7 sections). The Moonshot endpoint receives
+      and processes the image. NOTE for the build: it offered to "replicate DOM
+      CAKE as HTML/CSS" — wrong task. The build session must be fed `brief.md`
+      (Spanish own-brand, TypeScript + real framework + pnpm), NOT "replicate
+      this image". The vision check stays a **throwaway session, never the build
+      session**, which must start with brief+image and nothing before it.
 - [ ] `ENABLE_TOOL_SEARCH=false` is mandatory on Kimi: the harness is NOT
       identical to Fable's. Note whether that changes input consumption.
 - [ ] The pre-flight "hi" ran in the real measured cwd, so session `4b6645ef` is

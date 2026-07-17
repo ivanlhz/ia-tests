@@ -72,15 +72,7 @@ Quota-to-euros conversion:
   subscriptions. Experiment 3 brings in Kimi K3, which bills per token: its € is
   real and the other two are a conversion. They're not the same yardstick.
 
-## Next: experiment 2 (Open Design)
-
-Same spec launched at several models through
-[Open Design](https://github.com/nexu-io/open-design), which delegates to the
-installed CLIs (Claude Code, Codex, Gemini CLI, OpenCode) and composes the same
-design harness for all of them. Protocol in [`PROTOCOL-OD.md`](PROTOCOL-OD.md);
-results will be added here and to the article.
-
-## Experiment 3 (2026-07-17): Fable 5 vs GPT-5.6 Sol vs Kimi K3
+## Experiment 2 (2026-07-17): Fable 5 vs GPT-5.6 Sol vs Kimi K3
 
 Bakery landing from **a reference image + a short brief**, not a surgical spec:
 exp. 1 measured following instructions, this one measures interpreting a job.

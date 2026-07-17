@@ -164,17 +164,38 @@ number: they measure different things and mixing them hides the signal.
 
 ## Open questions to resolve on the first run
 
-- [ ] Which string does the model log as in the JSONL when going via Moonshot?
-      `measure.py` assumes `kimi-k3`. If it logs something else, the row comes
-      out with no cost (`priced = False`) and the `PRICES` key must be adjusted.
+Pre-flight findings (2026-07-17, safe-mode "hi" session `4b6645ef` in the real
+Kimi cwd; screenshots on file):
+
+- [x] Which string does the model log as in the JSONL? **`kimi-k3`** — exactly
+      the `PRICES` key `measure.py` assumes. Cost will be priced correctly.
+- [x] Does routing survive `--safe-mode`? **Yes.** The safe-mode banner listed
+      CLAUDE.md/skills/MCP/agents disabled, and `whichmodel.py` still reported
+      `kimi-k3` served the session. So safe mode still reads the project
+      `settings.json` `env` block, and it loads from this **subdirectory** of the
+      repo, not just a repo root. The shell-env-var plan B is unnecessary.
+- [x] Does agent-os leak to Moonshot? **No.** Safe mode dropped the global
+      CLAUDE.md, so no personal memory was sent. Privacy concern closed.
+- [~] Effort: `/effort` and `/model` are **not selectable** on this endpoint
+      (expected — the model is pinned server-side). K3 **does** reason ("Thought
+      for 8s" observed), but whether `CLAUDE_CODE_EFFORT_LEVEL=max` is honored or
+      it's just default thinking is **still unknown and unverifiable**. Kimi's
+      "MAX" label keeps its asterisk: effort is NOT leveled against Fable. Record
+      as a limit, not a detail.
+
+Still open:
+
 - [ ] Does the Moonshot endpoint report `cache_creation_input_tokens`? If not,
       Kimi's `cache_write` column comes out at 0 and the cost is underestimated.
-- [ ] Does Moonshot honor `CLAUDE_CODE_EFFORT_LEVEL=max`, or does K3 just "think
-      by default" and the flag is ignored? If it's ignored, effort is **not
-      leveled** across the three and that's a limit of the experiment, not a
-      detail.
+      Check after the real build run (the "hi" session is too small to tell).
+- [ ] **Vision.** The pre-flight was text-only. Before the real run, attach
+      `reference.jpg` and have K3 describe the design. If it can't, the endpoint
+      isn't receiving the image and the whole image+brief premise is void.
 - [ ] `ENABLE_TOOL_SEARCH=false` is mandatory on Kimi: the harness is NOT
       identical to Fable's. Note whether that changes input consumption.
+- [ ] The pre-flight "hi" ran in the real measured cwd, so session `4b6645ef` is
+      a stray throwaway there. Either delete its JSONL under `~\.claude\projects`
+      or just report the build session (the large-token one) and ignore it.
 
 ## Results
 

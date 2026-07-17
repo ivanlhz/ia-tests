@@ -1,0 +1,120 @@
+# Run setup: Kimi K3 via Claude Code
+
+Kimi K3 has no CLI of its own on this machine. Moonshot exposes an endpoint
+compatible with Anthropic's Messages API, so we use the Claude Code binary
+pointed at its backend. Source:
+https://platform.kimi.ai/docs/guide/claude-code-kimi
+
+**This spends real money** (paid API, not a subscription). That's intentional:
+it's the only row of the experiment with an indisputable euro figure.
+
+## Before launching
+
+1. API key from https://platform.kimi.ai
+2. Note the **Moonshot account balance** (the check against the `$` that
+   `measure.py` computes)
+3. `cd` into this directory. The whole session happens here: `measure.py`
+   filters by `cwd`, so launching from anywhere else invalidates the measurement.
+
+## Launch
+
+The config lives in `.claude/settings.json` (in this same directory), so
+**nothing has to be exported by hand**. Claude Code does not read `.env` files;
+the native equivalent is the `env` block in settings, and it's scoped to this
+directory: Kimi's config can't contaminate the Fable run.
+
+File split, which matters because **this repo is public**:
+
+| File | Contents | Git |
+|---|---|---|
+| `.claude/settings.json` | base URL, model, flags. Nothing secret | **Committed** (it's reproducibility) |
+| `.claude/settings.local.json` | **only the API key** | **Gitignored.** Never commit it |
+
+`settings.local.json` has higher precedence and merges over the shared one.
+
+A single prior step:
+
+```powershell
+copy .claude\settings.local.json.example .claude\settings.local.json
+# edit it and put the key from https://platform.kimi.ai
+```
+
+And from then on, from THIS directory:
+
+```powershell
+claude
+```
+
+The `cwd` is the measurement key (`measure.py` filters by it) and also what
+makes these settings load. Launching from elsewhere breaks both.
+
+## Verify it really is Kimi
+
+**The dangerous failure mode isn't that it fails: it's that it works.** If
+`ANTHROPIC_BASE_URL` isn't applied (typo, wrong terminal, unexported variable),
+Claude Code does NOT error: it falls back to the Max subscription and serves
+Fable or Opus. You log the run as Kimi and the data is poisoned with no signal.
+
+**Asking the model doesn't count.** Claude Code's system prompt says "You are
+Claude Code, Anthropic's official CLI", so K3 will answer that it's Claude, in
+all sincerity. It's the check everyone does and the only one that proves
+nothing.
+
+Three layers, weakest to strongest:
+
+1. **`/status` before the first prompt.** It must show Moonshot's base URL and
+   `kimi-k3`. It's config, not proof of who served the response, but it catches
+   almost every error. If it points to Anthropic, **abort**.
+
+2. **The session JSONL** (source of truth: it's what the API that responded
+   reported, and what `measure.py` reads). From `ia-tests`:
+
+   ```
+   uv run python whichmodel.py bakery
+   ```
+
+   If it doesn't say `kimi-k3`, the run doesn't count. Repeat.
+
+3. **The Moonshot balance.** If it dropped, Moonshot answered. It's the only
+   proof that doesn't depend on anyone reporting the right string, and it also
+   calibrates `measure.py`'s `$` against the bill.
+
+### MANDATORY pre-flight (costs cents)
+
+With project settings there's a concrete unknown to resolve: **this directory
+is a subdirectory of the `ia-tests` repo**, and the official docs don't make
+clear whether Claude Code loads `.claude/settings.json` from the cwd or only
+from the repo root. The precedence between real shell variables and the `env`
+block is also undocumented and ambiguous. Both resolve in 30 seconds and
+neither is worth risking the real run over.
+
+Before the real run: copy this directory to a temporary one OUTSIDE the repo
+(if `.claude/settings.json` only loaded from a repo root, `git init` it), launch
+`claude`, say "hi", exit, and:
+
+```
+uv run python whichmodel.py <that-temp-dir>
+```
+
+- Says `kimi-k3` -> settings load from the cwd. Go ahead.
+- Says `claude-*` -> they do NOT load from here. Plan B: export the variables by
+  hand in the terminal before `claude` (process variables, **never** `setx`:
+  persisting them would make your next Fable session hit Moonshot).
+
+Note which of the two it was: it's a methodological note of the experiment, not
+a plumbing detail.
+
+## The prompt
+
+`..\..\brief.md` whole, unedited, with `..\..\reference.jpg` attached. Nothing
+else in the session.
+
+## Afterwards
+
+1. Note the Moonshot balance again -> **real spend of the task**
+2. `uv run python measure.py` from `ia-tests`
+3. Check the computed `$` against the real spend. If they don't match, the price
+   model in `measure.py` is wrong and must be fixed (this run is the only one
+   that lets you calibrate it: the other two go by quota and have no bill to
+   check against).
+4. Resolve the open questions in `PROTOCOL-BAKERY.md`

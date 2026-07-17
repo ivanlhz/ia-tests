@@ -16,8 +16,9 @@ from pathlib import Path
 
 IA_TESTS = Path(__file__).resolve().parent
 
-# $ per MTok, mirrors agent-os\tokometer\config.yaml. Both sides run on
-# subscriptions, so every cost here is API-EQUIVALENT, not real billing.
+# $ per MTok, mirrors agent-os\tokometer\config.yaml. The Claude subscription
+# rows are API-EQUIVALENT, not real billing. The kimi-k3 row below is the
+# exception: it runs on a paid API, so its $ is real money spent.
 PRICES = {
     "claude-fable-5":            dict(inp=10.0, out=50.0, cr=1.0, cw5=12.5, cw1h=20.0),
     "claude-opus-4-8":           dict(inp=5.0,  out=25.0, cr=0.5, cw5=6.25, cw1h=10.0),
@@ -30,7 +31,7 @@ PRICES = {
     # money, not API-equivalent. Verified 2026-07: 3/15, cache hit 0.30, flat
     # across the 1M context. No cache-write surcharge is documented (Anthropic
     # charges 1.25x/2x), so writes are billed at plain input price -> verify
-    # against the Moonshot balance on the first pass. See PROTOCOL-DULCERIA.md.
+    # against the Moonshot balance on the first pass. See PROTOCOL-BAKERY.md.
     "kimi-k3":                   dict(inp=3.0,  out=15.0, cr=0.3, cw5=3.0,  cw1h=3.0),
 }
 
@@ -194,11 +195,11 @@ print("  ".join(h.ljust(w) for h, w in zip(cols, widths)))
 print("  ".join("-" * w for w in widths))
 for row in table:
     print("  ".join(v.ljust(w) for v, w in zip(row, widths)))
-print("\nNota: input/output NO son comparables entre proveedores (tokenizers distintos).")
-print("'cost' NO significa lo mismo en todas las filas:")
-print("  - Claude y Codex van por suscripcion -> es coste API EQUIVALENTE, no dinero real.")
-print("  - kimi-k3 va por API de pago -> ESE $ SI ES DINERO REAL gastado.")
-print("No sumes la columna entre proveedores.")
-print("quota_5h/quota_wk: % de las ventanas 5h/semanal de Codex tras la sesion (acumulado de la")
-print("ventana, no delta de la tarea: resta el valor previo). En Claude, apunta /usage a mano.")
-print("eur/tarea = delta_semanal x (precio mensual / 4.33) -> ver PROTOCOL.md.")
+print("\nNote: input/output are NOT comparable across providers (different tokenizers).")
+print("'cost' does NOT mean the same thing in every row:")
+print("  - Claude and Codex run on subscriptions -> API-EQUIVALENT cost, not real money.")
+print("  - kimi-k3 runs on a paid API -> THAT $ IS REAL money spent.")
+print("Don't sum the column across providers.")
+print("quota_5h/quota_wk: % of Codex's 5h/weekly windows after the session (window running")
+print("total, not the task's delta: subtract the previous value). In Claude, note /usage by hand.")
+print("eur/task = weekly_delta x (monthly price / 4.33) -> see PROTOCOL.md.")

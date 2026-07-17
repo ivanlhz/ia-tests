@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy this file to settings.local.json (without .example) and put your key from https://platform.kimi.ai. settings.local.json is gitignored: NEVER commit it. It has higher precedence than settings.json, so it merges over the shared config.",
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-YOUR-MOONSHOT-API-KEY"
+  }
+}

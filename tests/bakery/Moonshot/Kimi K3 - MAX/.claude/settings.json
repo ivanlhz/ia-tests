@@ -1,5 +1,5 @@
 {
-  "_comment": "Config de la pasada de Kimi K3 (exp. 3). Enruta Claude Code al endpoint compatible con la Messages API de Anthropic de Moonshot. NO METER LA API KEY AQUI: este fichero se commitea y el repo es publico. La key va en settings.local.json (gitignoreado). Ver SETUP.md.",
+  "_comment": "Config for the Kimi K3 run (exp. 3). Routes Claude Code to Moonshot's endpoint compatible with Anthropic's Messages API. DO NOT PUT THE API KEY HERE: this file is committed and the repo is public. The key goes in settings.local.json (gitignored). See SETUP.md.",
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.moonshot.ai/anthropic",
     "ANTHROPIC_MODEL": "kimi-k3",

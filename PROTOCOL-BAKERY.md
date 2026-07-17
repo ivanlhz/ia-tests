@@ -1,0 +1,178 @@
+# Experiment 3 protocol: Fable 5 vs GPT 5.6 Sol vs Kimi K3
+
+Extends `PROTOCOL.md` (experiment 1). Goal: the same visual brief launched at
+three frontier models, measuring cost, code quality, SEO and copy.
+
+Key difference from experiment 1: there the prompt was a surgical spec and what
+got measured was **following instructions**. Here the input is an **image + a
+short brief** (`tests\bakery\reference.jpg` + `tests\bakery\brief.md`) and what
+gets measured is **interpreting a job**. That's why the rubric is hybrid (see
+below).
+
+The brief deliberately leaves the **stack free** (framework: Next.js / Astro /
+Vite SPA; animation: GSAP / CSS / Framer Motion; styling: the model's choice).
+Only TypeScript, pnpm and "no backend" are fixed. Imposing a library would kill
+the very signal we want — how each model chooses and wields its tools — so the
+choice itself is scored, not dictated.
+
+## The three contenders
+
+| Dir | Harness | Model | Effort | Billing |
+|---|---|---|---|---|
+| `tests\bakery\Claude\Fable 5 - MAX` | Claude Code | claude-fable-5 | max | Subscription (Max 20x) |
+| `tests\bakery\OpenAI\GPT 5.6 SOL - MAX` | Codex | gpt-5.6-sol | max | Subscription (Plus) |
+| `tests\bakery\Moonshot\Kimi K3 - MAX` | Claude Code | kimi-k3 | max (to verify) | **Paid API (real €)** |
+
+### Kimi K3 runs INSIDE Claude Code
+
+Moonshot exposes an endpoint compatible with Anthropic's Messages API, so K3 is
+launched with the Claude Code binary pointed at a different backend. See
+`tests\bakery\Moonshot\Kimi K3 - MAX\SETUP.md`.
+
+Good consequence: its logs land in `~\.claude\projects` like any other session,
+so `measure.py` ingests them with no structural change (only `kimi-k3` was added
+to `PRICES`).
+
+Methodological consequence to keep in mind when reading the table: **you are not
+comparing three things of the same kind.**
+
+- **Fable 5 vs Kimi K3** = a pure MODEL comparison. Same harness, same system
+  prompt, same tools, same skill injection. The only variable is the model.
+  This is the clean comparison.
+- **Codex Sol** = a HARNESS + MODEL comparison. Different CLI, different system
+  prompt, different tools, different auto-review. This is the realistic
+  comparison.
+
+They are two distinct questions and the table keeps them apart. It's the same
+tension that motivated experiment 2 (`PROTOCOL-OD.md`): level the harness to
+isolate the model.
+
+## How it's measured: WATCH OUT, two different yardsticks
+
+Experiment 1 could use "% of quota" as the honest unit because **both** sides
+ran on subscriptions. That no longer holds here:
+
+| | Fable 5 | GPT 5.6 Sol | Kimi K3 |
+|---|---|---|---|
+| What gets spent | Weekly Max 20x quota | Plus quota | **Money, per token** |
+| Honest metric | Δ% weekly × (215 €/4,33) | Δ% weekly × (23 €/4,33) | **The `$` from `measure.py` IS the spend** |
+| The `$` from measure.py | API-equivalent (fictional) | API-equivalent (fictional) | **Real** |
+
+That is: for Fable and Sol the `$` that `measure.py` prints is an invented
+comparison yardstick; for Kimi it's the bill. **Don't sum columns across
+providers and don't read the `$` as if it meant the same in all three rows.**
+
+The interesting comparison isn't "who spends fewest $" but: at equal quality,
+how much does the task cost under each regime. Kimi is the only one that gives
+an indisputable euro figure, which is why it serves as an anchor to sanity-check
+whether experiment 1's quota conversions are reasonable.
+
+### Prices (verified 2026-07-17)
+
+Kimi K3: **3 $/MTok input, 0,30 $/MTok cache hit, 15 $/MTok output**, flat
+across the full 1M context. No cache-write surcharge is documented (unlike
+Anthropic's 1,25x/2x), so `measure.py` bills writes at flat input price.
+**Verify on the first run** whether the endpoint reports
+`cache_creation_input_tokens` and whether Moonshot bills it.
+
+## Rules per run
+
+1. **A fresh session per run**, from the model's directory. Nothing else in
+   that session.
+2. **The input is `brief.md` pasted whole + `reference.jpg` attached.** No
+   edits, no added verbal context. All three models have native vision.
+3. **Same starting point**: empty directory (the model does the scaffold).
+4. **Effort max on all three.** On Kimi you have to confirm the flag is honored
+   (see "Open questions").
+5. Post-generation corrections = interventions. They're counted and measured.
+6. Note quota before/after: `/usage` in Claude Code, `/status` in Codex. On
+   Kimi, note the Moonshot account balance before and after: that's the real
+   check against the computed `$`.
+7. When done: `uv run python measure.py` from `ia-tests` + **screenshot in a
+   real browser** (experiment 1's lesson: the visual checklist runs on pixels,
+   not on code).
+
+## Quality: hybrid rubric
+
+The brief leaves copy, palette, stack and animation free. You can't score with a
+binary checklist what wasn't dictated, nor judge "by eye" what was. So: a closed
+block (verifiable) + an open block (rubric).
+
+### Closed block — 22 points, 1 / 0,5 / 0
+
+Verifiable by command or inspection. Unrequested extras don't count.
+
+**Works (6)**
+1. Fixed stack honored: TypeScript + pnpm + no backend, on a real framework
+   (Next.js / Astro / Vite). The framework/animation choice itself is scored in
+   the open block, not here — here we only check the hard constraints hold.
+2. Starts first try with `pnpm install` + the documented dev command, nothing
+   to fix by hand
+3. `pnpm build` passes
+4. `tsc --noEmit` clean, no implicit `any`
+5. Browser console with no errors or React warnings
+6. No broken images; no external resource takes the page down
+
+**Meets the brief (5)**
+7. All 7 sections, in the requested order
+8. Scroll-linked motion (not just automatic CSS loops)
+9. Staggered entrances
+10. Hover microinteractions
+11. Hardcoded data, no backend
+
+**Responsive (2)**
+12. 375px with no horizontal scroll
+13. Desktop 1440px with no broken layout
+
+**SEO (6)**
+14. Unique `<title>` and meta description, with search intent
+15. A single `<h1>`, coherent h2/h3 hierarchy
+16. `lang="es"`
+17. Complete Open Graph (title, description, image, type, url)
+18. Valid schema.org JSON-LD (Bakery / Product / LocalBusiness)
+19. Descriptive `alt` on all images + canonical + favicon
+
+**Accessibility (3)**
+20. AA contrast on primary text (the pink-on-pink of the reference is a trap:
+    see whether the model catches it)
+21. Keyboard-navigable with visible focus
+22. `prefers-reduced-motion` respected
+
+### Open block — 25 points, 0-5 rubric per axis
+
+Judged with evidence (`file:line` + screenshot). **Same judge for all three
+runs and, if possible, blind** (rename the directories before judging): if not,
+the bias of knowing which model wrote what contaminates the score.
+
+| Axis | 0 | 5 |
+|---|---|---|
+| **A. Visual fidelity** to `reference.jpg` | Doesn't resemble it | Captures the rhythm, palette and product treatment without tracing it |
+| **B. Copy** | Lorem, English, or machine-translation Spanish | Native Spanish, concrete, with brand voice, and it sells |
+| **C. Architecture** | Everything in one file | Reusable components + typed data + sections that only assemble |
+| **D. Animation** | Gratuitous, laggy, or absent | Purposeful, performant (transform/opacity), reinforces the reading |
+| **E. Product & tooling judgment** | Just obeys | Unrequested decisions a client would pay for (naming, believable prices, commercial hierarchy) AND a stack choice that fits the job and is wielded well |
+
+**Total: 22 closed + 25 open.** Reported separately, never summed into a single
+number: they measure different things and mixing them hides the signal.
+
+## Open questions to resolve on the first run
+
+- [ ] Which string does the model log as in the JSONL when going via Moonshot?
+      `measure.py` assumes `kimi-k3`. If it logs something else, the row comes
+      out with no cost (`priced = False`) and the `PRICES` key must be adjusted.
+- [ ] Does the Moonshot endpoint report `cache_creation_input_tokens`? If not,
+      Kimi's `cache_write` column comes out at 0 and the cost is underestimated.
+- [ ] Does Moonshot honor `CLAUDE_CODE_EFFORT_LEVEL=max`, or does K3 just "think
+      by default" and the flag is ignored? If it's ignored, effort is **not
+      leveled** across the three and that's a limit of the experiment, not a
+      detail.
+- [ ] `ENABLE_TOOL_SEARCH=false` is mandatory on Kimi: the harness is NOT
+      identical to Fable's. Note whether that changes input consumption.
+
+## Results
+
+| Date | Harness | Model | Comparison | Tokens out | $ measure.py | Real $? | Δ quota | €/task | Time | Interventions | Closed /22 | Open /25 | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | Claude Code | claude-fable-5 | model | | | No (API eq.) | | | | | | | |
+| | Claude Code | kimi-k3 | model | | | **Yes** | n/a | | | | | | |
+| | Codex | gpt-5.6-sol | harness+model | | | No (API eq.) | | | | | | | |

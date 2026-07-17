@@ -1,10 +1,10 @@
-# Que modelo sirvio de verdad la ultima sesion bajo un directorio dado.
-# Lee el campo `model` del JSONL: lo que reporto la API, no lo que crees
-# haber configurado. Uso: uv run python whichmodel.py <trozo-del-cwd>
+# Which model actually served the last session under a given directory.
+# Reads the `model` field from the JSONL: what the API reported, not what you
+# think you configured. Usage: uv run python whichmodel.py <cwd-substring>
 import json, sys
 from pathlib import Path
 
-needle = (sys.argv[1] if len(sys.argv) > 1 else "dulceria").lower()
+needle = (sys.argv[1] if len(sys.argv) > 1 else "bakery").lower()
 hits = []
 for jsonl in (Path.home() / ".claude" / "projects").glob("*/*.jsonl"):
     cwd, models = None, set()
@@ -20,12 +20,12 @@ for jsonl in (Path.home() / ".claude" / "projects").glob("*/*.jsonl"):
         hits.append((jsonl.stat().st_mtime, cwd, models, jsonl.stem[:8]))
 
 if not hits:
-    print(f"Sin sesiones con cwd que contenga '{needle}'."); raise SystemExit(1)
+    print(f"No sessions with a cwd containing '{needle}'."); raise SystemExit(1)
 _, cwd, models, sid = max(hits)
 real = {m for m in models if m != "<synthetic>"}
-print(f"sesion : {sid}\ncwd    : {cwd}\nmodelo : {', '.join(sorted(real))}")
+print(f"session : {sid}\ncwd     : {cwd}\nmodel   : {', '.join(sorted(real))}")
 if any("kimi" in m for m in real):
-    print("\n-> OK: sirvio Kimi.")
+    print("\n-> OK: Kimi served it.")
 elif real:
-    print(f"\n-> ALERTA: NO es Kimi. Cayo a la suscripcion de Anthropic.")
-    print("   El dato de esta pasada no vale: repite con el base URL bien puesto.")
+    print(f"\n-> ALERT: NOT Kimi. It fell back to the Anthropic subscription.")
+    print("   This run's data is void: retry with the base URL set correctly.")

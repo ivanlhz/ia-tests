@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustración de galletas decoradas</title>
+  <desc id="desc">Galletas artesanales con forma de flores</desc>
+  <rect width="900" height="1125" fill="#efe7cf"/>
+  <path d="M0 170C180 60 310 90 450 180s290 110 450 0v945H0V170Z" fill="#f5d3ce"/>
+  <g stroke="#d99e6e" stroke-width="18">
+    <g transform="translate(270 380)">
+      <path d="M0-120c70-34 126 35 86 95 76-10 105 75 45 115 67 36 30 121-45 112 36 65-37 123-93 75-24 72-116 55-118-22-73 22-112-64-50-108-63-42-22-128 51-106-4-77 89-101 124-31Z" fill="#fff8f1"/>
+      <circle r="52" fill="#efb43c" stroke="none"/>
+    </g>
+    <g transform="translate(620 570) scale(.82)">
+      <path d="M0-120c70-34 126 35 86 95 76-10 105 75 45 115 67 36 30 121-45 112 36 65-37 123-93 75-24 72-116 55-118-22-73 22-112-64-50-108-63-42-22-128 51-106-4-77 89-101 124-31Z" fill="#bd2147"/>
+      <circle r="52" fill="#fff8f1" stroke="none"/>
+    </g>
+    <g transform="translate(310 810) scale(.72)">
+      <path d="M0-120c70-34 126 35 86 95 76-10 105 75 45 115 67 36 30 121-45 112 36 65-37 123-93 75-24 72-116 55-118-22-73 22-112-64-50-108-63-42-22-128 51-106-4-77 89-101 124-31Z" fill="#93a76e"/>
+      <circle r="52" fill="#fff8f1" stroke="none"/>
+    </g>
+  </g>
+  <path d="M705 210c50 8 78 37 84 88M132 607c-36 28-50 66-39 115" fill="none" stroke="#bd2147" stroke-width="12" stroke-linecap="round"/>
+</svg>

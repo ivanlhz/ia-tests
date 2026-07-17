@@ -1,0 +1,31 @@
+---
+import { valueProps, type ValueProp } from '../data/site';
+
+const icons: Record<ValueProp['icon'], string> = {
+  wheat: 'M12 22V10m0 0c-3-1-5-4-5-8 4 0 7 2 8 5m-3 3c3-1 5-4 5-8-4 0-7 2-8 5m0 8c-3-1-5-4-5-8 4 0 7 2 8 5m-3 3c3-1 5-4 5-8-4 0-7 2-8 5',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l3 3',
+  leaf: 'M5 19C5 9 13 4 20 4c0 8-5 15-15 15Zm0 0c2-5 6-9 10-11',
+  hand: 'M7 11V6a2 2 0 1 1 4 0v5m0-3a2 2 0 1 1 4 0v3m0-2a2 2 0 1 1 4 0v5c0 4-3 7-7 7s-7-2.5-8-6l-1.4-3.4A1.8 1.8 0 0 1 6 10.5L7 12',
+};
+---
+
+<section class="relative bg-white pb-20 pt-24 md:pb-28" aria-label="Por qué Miga">
+  <!-- glaze drip hanging over from the hero -->
+  <div aria-hidden="true" class="drip-mask absolute -top-14 inset-x-0 h-14 bg-cream md:-top-20 md:h-20"></div>
+
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-2 md:px-8 lg:grid-cols-4">
+    {
+      valueProps.map((prop, i) => (
+        <div data-reveal data-reveal-delay={String(i * 0.12)} class="group text-center">
+          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-cream shadow-inner shadow-plum/5 transition-all duration-300 group-hover:-rotate-6 group-hover:bg-raspberry group-hover:shadow-lg group-hover:shadow-raspberry/30">
+            <svg viewBox="0 0 24 24" class="h-8 w-8 text-raspberry transition-colors duration-300 group-hover:text-cream" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={icons[prop.icon]} />
+            </svg>
+          </div>
+          <h2 class="font-display text-lg font-bold">{prop.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-plum-soft">{prop.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

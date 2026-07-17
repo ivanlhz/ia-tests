@@ -1,0 +1,49 @@
+---
+/**
+ * Imagen remota a prueba de fallos:
+ *  - dimensiones fijas + object-cover ⇒ el layout nunca se rompe ni salta
+ *  - fondo degradado de marca mientras carga
+ *  - si la petición falla, `onerror` cambia a un placeholder SVG de marca
+ *    embebido como data URI (sin más peticiones de red)
+ */
+import { imgUrl, type RemoteImage } from '../data/images';
+
+interface Props {
+  image: RemoteImage;
+  w: number;
+  h: number;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'auto';
+}
+
+const {
+  image,
+  w,
+  h,
+  class: className = '',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+} = Astro.props;
+
+// Placeholder de marca (sin comillas simples para poder ir dentro de onerror)
+const placeholderSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#ffe9e6"/><g transform="translate(200 118)"><path d="M-3 -34c-5 -10 -15 -12 -24 -7 5 7 15 9 24 7z" fill="#5f8f52"/><path d="M3 -34c5 -10 15 -12 24 -7-5 7-15 9-24 7z" fill="#5f8f52"/><g fill="#d63963"><circle cx="-11" cy="-20" r="11"/><circle cx="11" cy="-20" r="11"/><circle cx="-22" cy="-5" r="11"/><circle cx="0" cy="-6" r="11"/><circle cx="22" cy="-5" r="11"/><circle cx="-11" cy="10" r="11"/><circle cx="11" cy="10" r="11"/><circle cx="0" cy="21" r="9"/></g><circle cx="-15" cy="-24" r="3" fill="#fff" opacity=".55"/></g><text x="200" y="200" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#8f1b41" text-anchor="middle">Migaja</text><text x="200" y="228" font-family="Verdana, sans-serif" font-size="13" fill="#6e5a54" text-anchor="middle">la foto se ha quedado en el horno</text></svg>`;
+const fallback = `data:image/svg+xml,${encodeURIComponent(placeholderSvg).replace(/'/g, '%27')}`;
+
+const src = imgUrl(image, w, h);
+const src2x = imgUrl(image, w * 2, h * 2, 70);
+const onerror = `this.onerror=null;this.srcset='';this.src='${fallback}';`;
+---
+
+<img
+  src={src}
+  srcset={`${src} 1x, ${src2x} 2x`}
+  alt={image.alt}
+  width={w}
+  height={h}
+  loading={loading}
+  fetchpriority={fetchpriority}
+  decoding="async"
+  class={`img-shell object-cover ${className}`}
+  onerror={onerror}
+/>

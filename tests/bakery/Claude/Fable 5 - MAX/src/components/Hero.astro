@@ -1,0 +1,187 @@
+---
+import { PRODUCTS } from '../data/products';
+import { IMG } from '../data/images';
+import { SITE, orderUrl } from '../data/site';
+import { formatPrice } from '../lib/format';
+import SmartImage from './SmartImage.astro';
+import Berry from './Berry.astro';
+import LeafSprig from './LeafSprig.astro';
+import SparkleStar from './SparkleStar.astro';
+import Icon from './Icon.astro';
+
+const featured = PRODUCTS[0]!;
+---
+
+<section id="inicio" class="relative bg-blush pb-16 pt-28 md:pb-20 md:pt-36" data-hero>
+  <!-- luz suave decorativa -->
+  <div
+    class="pointer-events-none absolute -top-32 right-[-14%] h-[34rem] w-[34rem] rounded-full bg-white/50 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative mx-auto grid max-w-6xl items-center gap-16 px-5 md:px-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10"
+  >
+    <div class="relative z-10 max-w-xl">
+      <p class="eyebrow" data-hero-fade>
+        <SparkleStar class="w-4 text-honey" />
+        Obrador artesano · La Latina, Madrid
+      </p>
+
+      <h1
+        class="mt-5 font-display text-[clamp(2.9rem,8vw,5.2rem)] font-semibold leading-[0.98] text-ink"
+      >
+        <span class="block overflow-hidden pb-1">
+          <span class="hero-line block">Tartas con</span>
+        </span>
+        <span class="block overflow-hidden pb-3">
+          <span class="hero-line block">
+            mucha
+            <em class="relative inline-block font-medium italic text-berry">
+              miga
+              <svg
+                class="absolute -bottom-2 left-0 w-full"
+                viewBox="0 0 120 12"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  data-squiggle
+                  d="M3 8.5C22 3.5 40 3 59 6.5c19 3.5 39 3 58-2.5"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  pathLength="1"></path>
+              </svg>
+            </em>.
+          </span>
+        </span>
+      </h1>
+
+      <p class="mt-6 text-lg leading-relaxed text-latte" data-hero-fade>
+        Tartas y galletas creativas horneadas cada mañana, con mantequilla de
+        verdad y cero atajos. Las hacemos como para nuestra mesa — y se nota.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4" data-hero-fade>
+        <a href="#carta" class="btn btn-berry btn-lg" data-magnetic>
+          Ver la carta <Icon name="arrow-right" size={18} class="arr" />
+        </a>
+        <a
+          href={orderUrl()}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-ghost btn-lg"
+        >
+          <Icon name="chat" size={19} /> Encargar la mía
+        </a>
+      </div>
+
+      <p
+        class="mt-7 flex flex-wrap items-center gap-2.5 text-sm font-bold text-ink/70"
+        data-hero-fade
+      >
+        <span class="flex gap-0.5 text-berry" aria-hidden="true">
+          {Array.from({ length: 5 }).map(() => <Icon name="star" size={15} />)}
+        </span>
+        {SITE.rating.value}/5 · más de 1.200 encargos entregados
+      </p>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[500px]">
+      <!-- aro de nata + foto de la tarta destacada -->
+      <div
+        class="blob anim-blob relative bg-white/70 p-3 shadow-puff-lg"
+        data-hero-img
+        data-hero-fade
+      >
+        <div class="blob anim-blob overflow-hidden">
+          <SmartImage
+            image={IMG.coqueta}
+            w={720}
+            h={740}
+            loading="eager"
+            fetchpriority="high"
+            class="h-full w-full"
+          />
+        </div>
+      </div>
+
+      <!-- frutas y destellos flotando (decorativo) -->
+      <span
+        class="pointer-events-none absolute -left-6 top-8 w-14 md:-left-12"
+        data-hero-float
+        data-parallax="-70"
+        aria-hidden="true"
+      >
+        <span class="block -rotate-12" data-float><Berry class="w-full" /></span>
+      </span>
+      <span
+        class="pointer-events-none absolute -right-3 bottom-32 w-9 md:-right-7"
+        data-hero-float
+        data-parallax="-130"
+        aria-hidden="true"
+      >
+        <span class="block rotate-[18deg]" data-float><Berry class="w-full" /></span>
+      </span>
+      <span
+        class="pointer-events-none absolute -top-9 right-14 w-11"
+        data-hero-float
+        data-parallax="-45"
+        aria-hidden="true"
+      >
+        <span class="block rotate-[24deg]" data-float>
+          <LeafSprig class="w-full" />
+        </span>
+      </span>
+      <span
+        class="pointer-events-none absolute -left-9 bottom-14 w-7 text-honey"
+        data-hero-float
+        data-parallax="-95"
+        aria-hidden="true"
+      >
+        <span class="block" data-float><SparkleStar class="w-full" /></span>
+      </span>
+
+      <!-- tarjeta del producto destacado -->
+      <div
+        class="absolute -bottom-9 left-1 z-20 -rotate-2 sm:left-8"
+        data-hero-chip
+      >
+        <div class="card flex items-center gap-5 px-5 py-4">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-latte">
+              Hoy en la vitrina
+            </p>
+            <p class="font-display text-xl font-semibold text-ink">
+              {featured.name}
+            </p>
+            <p class="text-sm font-extrabold text-berry-dark">
+              desde {formatPrice(featured.price)}
+            </p>
+          </div>
+          <a
+            href={orderUrl(featured.name)}
+            target="_blank"
+            rel="noopener"
+            aria-label={`Encargar ${featured.name} por WhatsApp`}
+            class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-berry-deep text-white transition-[transform,background-color] duration-300 hover:scale-110 hover:bg-berry-dark"
+          >
+            <Icon name="arrow-right" size={18} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- frambuesa perdida en el margen, como en la referencia -->
+  <span
+    class="pointer-events-none absolute bottom-6 left-[4%] hidden w-8 xl:block"
+    data-hero-float
+    data-parallax="-160"
+    aria-hidden="true"
+  >
+    <span class="block rotate-[30deg]" data-float><Berry class="w-full" /></span>
+  </span>
+</section>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustración de una tarta artesanal</title>
+  <desc id="desc">Tarta de crema con ondas de frambuesa y fruta</desc>
+  <rect width="900" height="1125" fill="#f7d9d3"/>
+  <circle cx="690" cy="210" r="190" fill="#ef6a70" opacity=".15"/>
+  <path d="M130 948h640l-46 70H176l-46-70Z" fill="#d9b9a7"/>
+  <ellipse cx="450" cy="938" rx="315" ry="58" fill="#e9d4c5"/>
+  <path d="M205 485c0-62 50-112 112-112h266c62 0 112 50 112 112v440H205V485Z" fill="#fff8f1"/>
+  <path d="M205 590c50-45 98 45 148 0s98 45 148 0 97 45 194 0v38c-97 45-144-45-194 0s-98-45-148 0-98-45-148 0v-38Z" fill="#bd2147"/>
+  <path d="M205 748c50-45 98 45 148 0s98 45 148 0 97 45 194 0v38c-97 45-144-45-194 0s-98-45-148 0-98-45-148 0v-38Z" fill="#ef6a70"/>
+  <ellipse cx="450" cy="401" rx="245" ry="72" fill="#fffdf8"/>
+  <g fill="#bd2147">
+    <circle cx="326" cy="347" r="48"/><circle cx="420" cy="326" r="52"/><circle cx="512" cy="350" r="45"/>
+  </g>
+  <g fill="#93a76e">
+    <path d="M300 310c-31-44-3-71 36-53-4 31-15 48-36 53Z"/>
+    <path d="M496 305c22-49 59-44 72-3-27 17-47 18-72 3Z"/>
+  </g>
+  <path d="M115 170c80 28 90 104 51 153" fill="none" stroke="#fff8f1" stroke-width="18" stroke-linecap="round"/>
+  <path d="M750 825c-28 42-26 88 14 120" fill="none" stroke="#bd2147" stroke-width="10" stroke-linecap="round"/>
+</svg>

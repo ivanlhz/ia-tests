@@ -1,0 +1,42 @@
+---
+import { testimonials } from '../data/site';
+---
+
+<section id="opiniones" class="scroll-mt-24 bg-cream py-20 md:py-28" aria-labelledby="opiniones-title">
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div data-reveal class="mx-auto mb-14 max-w-2xl text-center">
+      <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-raspberry">Boca a boca</p>
+      <h2 id="opiniones-title" class="font-display text-4xl font-black tracking-tight sm:text-5xl">
+        Lo que dicen los que <em class="not-italic text-raspberry">repiten</em>
+      </h2>
+    </div>
+
+    <ul class="grid gap-8 md:grid-cols-3" role="list">
+      {
+        testimonials.map((t, i) => (
+          <li data-reveal data-reveal-delay={String(i * 0.15)}>
+            <figure class="relative flex h-full flex-col rounded-[1.75rem] bg-white p-7 shadow-md shadow-plum/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-plum/15">
+              <svg viewBox="0 0 24 24" class="mb-4 h-8 w-8 text-raspberry/30" fill="currentColor" aria-hidden="true">
+                <path d="M10 8H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v3l3.5-3H10V8Zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v3l3.5-3H20V8Z" />
+              </svg>
+              <blockquote class="flex-1 leading-relaxed text-plum-soft">
+                <p>“{t.quote}”</p>
+              </blockquote>
+              <figcaption class="mt-6 border-t border-plum/10 pt-4">
+                <p class="font-display font-bold">{t.name}</p>
+                <p class="text-sm text-plum-soft">{t.context}</p>
+              </figcaption>
+              <div class="absolute right-6 top-6 flex gap-0.5 text-butter" aria-label="5 de 5 estrellas" role="img">
+                {Array.from({ length: 5 }).map(() => (
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2Z" />
+                  </svg>
+                ))}
+              </div>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

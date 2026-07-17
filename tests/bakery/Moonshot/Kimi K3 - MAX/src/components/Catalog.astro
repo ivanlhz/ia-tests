@@ -1,0 +1,62 @@
+---
+import ImageWithFallback from './ImageWithFallback.astro';
+import { products } from '../data/site';
+---
+
+<section id="catalogo" class="relative scroll-mt-24 bg-cream py-20 md:py-28" aria-labelledby="catalogo-title">
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div data-reveal class="mx-auto mb-14 max-w-2xl text-center">
+      <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-raspberry">La vitrina</p>
+      <h2 id="catalogo-title" class="font-display text-4xl font-black tracking-tight sm:text-5xl">
+        Mira, elige y <em class="not-italic text-raspberry">encarga</em>
+      </h2>
+      <p class="mt-4 text-plum-soft">
+        Seis piezas fijas y alguna sorpresa según la temporada. Todo se hornea por encargo: pide hoy, recoge en 48 horas.
+      </p>
+    </div>
+
+    <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {
+        products.map((product, i) => (
+          <li data-reveal data-reveal-delay={String((i % 3) * 0.12)} class="group">
+            <article class="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-md shadow-plum/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-plum/15">
+              <div class="relative">
+                <ImageWithFallback
+                  src={product.image}
+                  alt={product.imageAlt}
+                  class="aspect-[4/3]"
+                  imgClass="transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                {product.badge && (
+                  <span class="absolute left-4 top-4 rounded-full bg-plum/85 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cream backdrop-blur">
+                    {product.badge}
+                  </span>
+                )}
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="text-xs font-bold uppercase tracking-[0.15em] text-raspberry">{product.tagline}</p>
+                <h3 class="mt-1 font-display text-2xl font-bold">{product.name}</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-plum-soft">{product.description}</p>
+                <div class="mt-5 flex items-center justify-between gap-3">
+                  <p class="font-display text-2xl font-black">
+                    {product.price} €
+                    <span class="block text-xs font-body font-semibold normal-case tracking-normal text-plum-soft">
+                      {product.unit}
+                    </span>
+                  </p>
+                  <a
+                    href={`mailto:hola@miga-obrador.es?subject=${encodeURIComponent(`Encargo: ${product.name}`)}&body=${encodeURIComponent(`Hola, Miga:\n\nQuiero encargar una ${product.name} (${product.price} €, ${product.unit}).\n\nFecha de recogida deseada:\nNombre:\nTeléfono:\n\nGracias.`)}`}
+                    class="buy-btn rounded-full bg-raspberry px-5 py-2.5 text-sm font-bold text-cream shadow-md shadow-raspberry/25 transition-all duration-300 hover:bg-raspberry-dark hover:shadow-lg"
+                    aria-label={`Encargar ${product.name} por ${product.price} euros`}
+                  >
+                    Encargar
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

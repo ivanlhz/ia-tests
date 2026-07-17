@@ -1,0 +1,266 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BrandMark from "../components/BrandMark.astro";
+import ProductCard from "../components/ProductCard.astro";
+import TestimonialRow from "../components/TestimonialRow.astro";
+import ValueIcon from "../components/ValueIcon.astro";
+import { contact, imagery, orderLink, products, testimonials, values } from "../data/site";
+import "../styles/global.css";
+
+const title = "Miga Mía | Tartas creativas y galletas artesanas en Madrid";
+const description = "Tartas creativas y galletas decoradas hechas a mano en Madrid. Diseños personalizados, ingredientes reales y pedidos para tus celebraciones.";
+const generalOrderLink = orderLink();
+---
+
+<BaseLayout {title} {description}>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" data-header>
+    <div class="site-header__inner shell">
+      <a class="site-header__brand" href="#inicio" aria-label="Miga Mía, volver al inicio">
+        <BrandMark compact />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#carta">Tartas</a>
+        <a href="#carta">Galletas</a>
+        <a href="#ingredientes">Nuestra forma</a>
+        <a href="#opiniones">Opiniones</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="header-contact" href={contact.phoneHref}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7 3h3l1.5 4-2 1.6a14 14 0 0 0 5.9 5.9l1.6-2L21 14v3c0 2.2-1.8 4-4 4C9.3 21 3 14.7 3 7c0-2.2 1.8-4 4-4Z" /></svg>
+          <span>{contact.phoneDisplay}</span>
+        </a>
+        <a class="button button--small" href={generalOrderLink} target="_blank" rel="noreferrer">Encargar</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav aria-label="Navegación móvil">
+        <a href="#carta"><span>01</span>Tartas y galletas</a>
+        <a href="#ingredientes"><span>02</span>Nuestra forma</a>
+        <a href="#opiniones"><span>03</span>Opiniones</a>
+        <a href="#pedido"><span>04</span>Contacto</a>
+      </nav>
+      <div class="mobile-menu__footer">
+        <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a class="button" href={generalOrderLink} target="_blank" rel="noreferrer">Empezar un pedido</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__inner shell">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">Obrador creativo · Madrid</p>
+          <h1 id="hero-title" class="hero__title">
+            <span class="hero__line-wrap"><span class="hero__line">Tartas que</span></span>
+            <span class="hero__line-wrap"><span class="hero__line">hablan de ti.</span></span>
+          </h1>
+          <p class="hero__intro">Diseñamos tartas y galletas a mano para celebrar historias que no caben en una caja cualquiera.</p>
+          <div class="hero__buttons">
+            <a class="button button--arrow" href="#carta">Ver la carta <span aria-hidden="true">↓</span></a>
+            <a class="link-arrow" href="#ingredientes">Cómo trabajamos <span aria-hidden="true">↘</span></a>
+          </div>
+          <p class="hero__note">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Hecho en Madrid · pedidos con 72 h
+          </p>
+        </div>
+
+        <div class="hero__media" aria-label="Tarta artesana decorada con fresas">
+          <div class="hero__arch" aria-hidden="true"></div>
+          <div class="hero__main-image image-surface">
+            <img
+              src={imagery.hero}
+              alt="Tarta artesana de fresa y nata de Miga Mía"
+              width="1200"
+              height="1350"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              data-fallback="/images/fallback-cake.svg"
+              data-hero-image
+            />
+          </div>
+          <div class="hero__detail image-surface" data-hero-detail>
+            <img
+              src={imagery.heroDetail}
+              alt="Detalle del acabado artesanal de una tarta"
+              width="520"
+              height="650"
+              loading="eager"
+              decoding="async"
+              data-fallback="/images/fallback-cake.svg"
+            />
+          </div>
+          <svg class="hero__spark" aria-hidden="true" viewBox="0 0 76 58" fill="none">
+            <path d="M10 43c11-3 20-10 26-22M39 18l7-12M50 27l16-6" />
+          </svg>
+          <p class="hero__caption" aria-hidden="true">Cada curva,<br />hecha a mano</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="values" aria-label="Por qué elegir Miga Mía">
+      <div class="values__grid shell">
+        {values.map((value, index) => (
+          <article class="values__item" style={`--item-index:${index}`}>
+            <ValueIcon name={value.icon} />
+            <div>
+              <h2>{value.title}</h2>
+              <p>{value.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="catalog section" id="carta" aria-labelledby="catalog-title">
+      <div class="section-heading shell">
+        <div>
+          <p class="eyebrow reveal">La carta</p>
+          <h2 id="catalog-title" class="display-title reveal">Elige tu flechazo</h2>
+        </div>
+        <p class="section-heading__aside reveal">Cuatro favoritos que cambian de traje para cada historia.</p>
+      </div>
+      <div class="catalog__grid shell" role="list" aria-label="Productos destacados">
+        {products.map((product, index) => <ProductCard {product} {index} />)}
+      </div>
+      <p class="catalog__hint shell" aria-hidden="true"><span>Desliza para descubrir</span><span>→</span></p>
+    </section>
+
+    <section class="ingredients" id="ingredientes" aria-labelledby="ingredients-title">
+      <div class="ingredients__sticky">
+        <div class="ingredients__grid shell">
+          <div class="ingredients__copy">
+            <p class="eyebrow">Nuestra forma</p>
+            <h2 id="ingredients-title" class="display-title">El secreto es<br />no esconder nada.</h2>
+            <p>Recetas cortas, sabores de temporada y manos que hacen cada detalle. Sin mezclas raras ni atajos.</p>
+            <a class="link-arrow link-arrow--dark" href="#pedido">Conoce el obrador <span aria-hidden="true">↘</span></a>
+          </div>
+
+          <div class="ingredients__photo image-surface">
+            <img
+              class="ingredients__image"
+              src={imagery.ingredients}
+              alt="Corte de una tarta mostrando bizcocho, crema y fruta"
+              width="980"
+              height="1300"
+              loading="lazy"
+              decoding="async"
+              data-fallback="/images/fallback-cake.svg"
+            />
+            <span class="ingredients__photo-label">Capas que se ven.<br />Sabores que se notan.</span>
+          </div>
+
+          <ol class="ingredient-list" aria-label="Ingredientes principales">
+            <li data-ingredient="0"><span class="ingredient-list__line"></span><span>Fruta de temporada</span></li>
+            <li data-ingredient="1"><span class="ingredient-list__line"></span><span>Huevos camperos</span></li>
+            <li data-ingredient="2"><span class="ingredient-list__line"></span><span>Mantequilla de verdad</span></li>
+            <li data-ingredient="3"><span class="ingredient-list__line"></span><span>Chocolate 70% cacao</span></li>
+          </ol>
+
+          <div class="baked-seal" aria-label="Horneado hoy">
+            <svg aria-hidden="true" viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="53" />
+              <path d="M34 42c15-7 35-7 52 0M37 80c14 6 31 6 46 0" />
+            </svg>
+            <span>Horneado<br /><strong>hoy</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="opiniones" aria-labelledby="testimonials-title">
+      <div class="testimonials__grid">
+        <div class="testimonials__score">
+          <div class="testimonials__score-inner">
+            <p class="eyebrow reveal">Lo dicen ellas</p>
+            <h2 id="testimonials-title" class="reveal">Amor al<br />primer bocado.</h2>
+            <p class="rating reveal" aria-label="4,9 de 5 estrellas"><strong>4,9</strong><span>/5</span></p>
+            <p class="stars reveal" aria-hidden="true">★★★★★</p>
+            <p class="rating-note reveal">Más de <strong>120 celebraciones</strong> este año</p>
+          </div>
+        </div>
+        <div class="testimonials__quotes">
+          {testimonials.map((testimonial) => <TestimonialRow {testimonial} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="pedido" aria-labelledby="closing-title">
+      <svg class="closing__squiggle" aria-hidden="true" viewBox="0 0 460 620" fill="none">
+        <path d="M15 88c180-124 338-19 272 107-54 103-251 45-227 185 19 113 250 38 362 158" />
+      </svg>
+      <div class="closing__main shell">
+        <div class="closing__copy">
+          <p class="eyebrow eyebrow--light reveal">Tu celebración empieza aquí</p>
+          <h2 id="closing-title" class="display-title reveal">¿Qué vamos<br />a celebrar?</h2>
+          <p class="reveal">Cuéntanos la idea. Nosotras ponemos la mantequilla, el color y un poquito de magia.</p>
+          <a class="button button--cream reveal" href={generalOrderLink} target="_blank" rel="noreferrer" data-magnetic>
+            Empezar mi pedido <span aria-hidden="true">↗</span>
+          </a>
+          <p class="closing__response reveal"><span aria-hidden="true">✦</span> Respondemos en menos de 24 h</p>
+        </div>
+        <div class="closing__image image-surface reveal">
+          <img
+            src={imagery.closing}
+            alt="Selección de galletas decoradas de Miga Mía"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            data-fallback="/images/fallback-cookies.svg"
+            data-closing-image
+          />
+          <p aria-hidden="true">Detalles pequeños.<br />Recuerdos enormes.</p>
+        </div>
+      </div>
+
+      <div class="closing__contacts shell" aria-label="Datos de contacto">
+        <div class="closing__contact closing__contact--brand"><BrandMark light /></div>
+        <div class="closing__contact">
+          <h3>Contacto</h3>
+          <address>
+            <span>{contact.address}</span>
+            <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </address>
+        </div>
+        <div class="closing__contact">
+          <h3>Horario</h3>
+          <p>{contact.hours}</p>
+          <p>Pedidos con 72 h</p>
+        </div>
+        <div class="closing__contact">
+          <h3>Instagram</h3>
+          <a href={contact.instagramHref} target="_blank" rel="noreferrer">{contact.instagram} ↗</a>
+          <p>Madrid centro</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner shell">
+      <p>© 2026 Miga Mía</p>
+      <p>Hecho despacio en Madrid</p>
+      <nav aria-label="Enlaces legales"><a href="#">Privacidad</a><a href="#">Aviso legal</a></nav>
+    </div>
+  </footer>
+
+  <a class="mobile-order" href={generalOrderLink} target="_blank" rel="noreferrer">Encargar <span aria-hidden="true">↗</span></a>
+
+  <script>
+    import "../scripts/motion";
+  </script>
+</BaseLayout>

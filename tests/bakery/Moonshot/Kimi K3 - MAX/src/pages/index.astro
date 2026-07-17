@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import ValueProps from '../components/ValueProps.astro';
+import Marquee from '../components/Marquee.astro';
+import Catalog from '../components/Catalog.astro';
+import Ingredients from '../components/Ingredients.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Closing from '../components/Closing.astro';
+---
+
+<Layout>
+  <Nav />
+  <main>
+    <Hero />
+    <ValueProps />
+    <Marquee />
+    <Catalog />
+    <Ingredients />
+    <Testimonials />
+    <Closing />
+  </main>
+</Layout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduced) {
+    // No motion: make everything visible and bail out.
+    gsap.set('[data-reveal]', { opacity: 1 });
+  } else {
+    /* ---------- Hero entrance (plays once, on load) ---------- */
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+    heroTl
+      .from('[data-hero="eyebrow"]', { y: 24, opacity: 0, duration: 0.6 })
+      .from('[data-hero="title"]', { y: 40, opacity: 0, duration: 0.8 }, '-=0.35')
+      .from('[data-hero="lead"]', { y: 28, opacity: 0, duration: 0.7 }, '-=0.5')
+      .from('[data-hero="cta"]', { y: 24, opacity: 0, duration: 0.6 }, '-=0.45')
+      .from('[data-hero="stats"] > div', { y: 20, opacity: 0, duration: 0.5, stagger: 0.1 }, '-=0.35')
+      .from(
+        '[data-hero="visual"]',
+        { y: 60, opacity: 0, rotate: 8, scale: 0.94, duration: 1, ease: 'back.out(1.4)' },
+        '-=0.9',
+      )
+      .from('[data-hero="visual"] [data-float]', { scale: 0, opacity: 0, duration: 0.5, stagger: 0.12, ease: 'back.out(2)' }, '-=0.4');
+
+    /* ---------- Scroll-linked reveals ---------- */
+    gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+      gsap.fromTo(
+        el,
+        { y: 48, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          delay: Number(el.dataset.revealDelay ?? 0),
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            once: true,
+          },
+        },
+      );
+    });
+
+    /* ---------- Scroll parallax on floating decorations ---------- */
+    gsap.utils.toArray<HTMLElement>('[data-float]').forEach((el) => {
+      const speed = Number(el.dataset.speed ?? 1);
+      gsap.to(el, {
+        y: () => -70 * speed,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el.closest('section') ?? el,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.2,
+        },
+      });
+    });
+
+    /* ---------- Hero image slow drift on scroll ---------- */
+    gsap.to('.hero-img', {
+      scale: 1.08,
+      yPercent: 6,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#inicio',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1,
+      },
+    });
+
+    /* ---------- Buy buttons: playful squash on click ---------- */
+    document.querySelectorAll('.buy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gsap.fromTo(
+          btn,
+          { scale: 0.88 },
+          { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' },
+        );
+      });
+    });
+  }
+</script>

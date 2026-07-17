@@ -1,0 +1,19 @@
+---
+const words = ['masa madre', 'sin congelar', 'fruta de temporada', 'horneado hoy', 'mantequilla de verdad', 'hecho a mano'];
+const row = [...words, ...words];
+---
+
+<div class="overflow-hidden border-y-2 border-plum/10 bg-butter/50 py-3" aria-hidden="true">
+  <div class="animate-marquee flex w-max items-center gap-8 whitespace-nowrap">
+    {
+      row.map((w) => (
+        <span class="flex items-center gap-8 font-display text-lg font-bold uppercase tracking-wide text-plum/70">
+          {w}
+          <svg viewBox="0 0 24 24" class="h-4 w-4 text-raspberry" fill="currentColor">
+            <circle cx="12" cy="12" r="5" />
+          </svg>
+        </span>
+      ))
+    }
+  </div>
+</div>

@@ -1,0 +1,34 @@
+---
+/** Frambuesa ilustrada de la marca: aparece en el logo y flotando por la página. */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 64 72" fill="none" aria-hidden="true">
+  <!-- hojas -->
+  <path
+    d="M31 20c-4-8-12-10-19-6 4 6 12 8 19 6z"
+    fill="var(--color-leaf, #5f8f52)"
+  />
+  <path
+    d="M33 20c4-8 12-10 19-6-4 6-12 8-19 6z"
+    fill="var(--color-leaf, #5f8f52)"
+  />
+  <path d="M32 21v-6" stroke="var(--color-leaf, #5f8f52)" stroke-width="2.4" stroke-linecap="round"></path>
+  <!-- drupelets -->
+  <g fill="var(--color-berry, #d63963)">
+    <circle cx="23" cy="31" r="9"></circle>
+    <circle cx="41" cy="31" r="9"></circle>
+    <circle cx="14" cy="43" r="9"></circle>
+    <circle cx="32" cy="42" r="9"></circle>
+    <circle cx="50" cy="43" r="9"></circle>
+    <circle cx="23" cy="55" r="9"></circle>
+    <circle cx="41" cy="55" r="9"></circle>
+    <circle cx="32" cy="64" r="7"></circle>
+  </g>
+  <!-- brillos -->
+  <circle cx="20" cy="28" r="2.4" fill="#fff" opacity="0.55"></circle>
+  <circle cx="29" cy="39" r="2" fill="#fff" opacity="0.45"></circle>
+</svg>

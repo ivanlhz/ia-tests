@@ -1,0 +1,12 @@
+# dependencias y artefactos de build
+node_modules/
+dist/
+.astro/
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+
+# entorno
+.env
+.env.*

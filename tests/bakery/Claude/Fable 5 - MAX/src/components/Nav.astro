@@ -1,0 +1,148 @@
+---
+import { SITE, orderUrl } from '../data/site';
+import Berry from './Berry.astro';
+import Icon from './Icon.astro';
+
+const links = [
+  { href: '#carta', label: 'La carta' },
+  { href: '#secreto', label: 'El secreto' },
+  { href: '#opiniones', label: 'Opiniones' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header data-nav class="fixed inset-x-0 top-0 z-50">
+  <div class="nav-shell">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3.5 md:px-8">
+      <a
+        href="#inicio"
+        class="flex items-center gap-2.5 font-display text-2xl font-bold text-ink"
+        aria-label="Migaja, volver al inicio"
+      >
+        <Berry class="w-8" />
+        <span>Migaja<span class="text-berry">.</span></span>
+      </a>
+
+      <nav aria-label="Secciones de la página" class="hidden lg:block">
+        <ul class="flex items-center gap-8">
+          {links.map((l) => (
+            <li>
+              <a
+                class="nav-link text-[15px] font-bold text-ink/75 transition-colors hover:text-ink"
+                href={l.href}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a
+          href={SITE.phoneHref}
+          class="hidden items-center gap-2 text-sm font-extrabold text-ink/75 transition-colors hover:text-berry-dark xl:flex"
+        >
+          <Icon name="phone" size={17} />
+          {SITE.phoneDisplay}
+        </a>
+        <a
+          href={orderUrl()}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-berry hidden !px-5 !py-2.5 sm:inline-flex"
+        >
+          Encargar
+        </a>
+        <button
+          type="button"
+          class="grid h-11 w-11 place-items-center rounded-full bg-white/75 text-ink shadow-puff lg:hidden"
+          data-menu-open
+          aria-controls="menu-movil"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <Icon name="menu" size={22} />
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<dialog id="menu-movil" class="menu-dialog" aria-label="Menú">
+  <div class="flex h-full flex-col px-6 pb-8 pt-4">
+    <div class="flex items-center justify-between">
+      <span class="flex items-center gap-2.5 font-display text-2xl font-bold text-ink">
+        <Berry class="w-8" />
+        Migaja<span class="text-berry">.</span>
+      </span>
+      <button
+        type="button"
+        class="grid h-11 w-11 place-items-center rounded-full bg-white/75 text-ink shadow-puff"
+        data-menu-close
+        aria-label="Cerrar menú"
+      >
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+
+    <nav aria-label="Menú" class="mt-14">
+      <ul class="flex flex-col gap-7">
+        {links.map((l, i) => (
+          <li class="m-item" style={`--i:${i + 1}`}>
+            <a
+              href={l.href}
+              class="font-display text-4xl font-semibold text-ink transition-colors hover:text-berry-dark"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="m-item mt-auto flex flex-col gap-4" style="--i:6">
+      <a
+        href={orderUrl()}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-berry btn-lg w-full"
+      >
+        <Icon name="chat" size={20} /> Encargar por WhatsApp
+      </a>
+      <a
+        href={SITE.phoneHref}
+        class="text-center text-sm font-extrabold text-latte"
+      >
+        o llámanos: {SITE.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Estado "scrolled" de la nav: es legibilidad, no decoración,
+  // así que corre siempre (también con movimiento reducido y sin GSAP).
+  const header = document.querySelector('[data-nav]');
+  const onScroll = () =>
+    header?.classList.toggle('is-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Menú móvil con <dialog> nativo: focus trap y tecla Esc gratis.
+  const dialog = document.getElementById('menu-movil') as HTMLDialogElement | null;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  if (dialog && openBtn) {
+    openBtn.addEventListener('click', () => {
+      dialog.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+    });
+    dialog.addEventListener('close', () =>
+      openBtn.setAttribute('aria-expanded', 'false')
+    );
+    // cerrar con el botón o al elegir un ancla (la navegación sigue su curso)
+    dialog
+      .querySelectorAll('[data-menu-close], a[href^="#"]')
+      .forEach((el) => el.addEventListener('click', () => dialog.close()));
+  }
+</script>

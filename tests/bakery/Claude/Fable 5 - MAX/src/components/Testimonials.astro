@@ -1,0 +1,95 @@
+---
+import { TESTIMONIALS, type Testimonial } from '../data/testimonials';
+import { SITE } from '../data/site';
+import Drip from './Drip.astro';
+import Icon from './Icon.astro';
+
+/** Iniciales para el avatar: primera letra del primer y último nombre */
+const initials = (name: string): string => {
+  const words = name.split(' ').filter((w) => /^[A-ZÁÉÍÓÚÑ]/.test(w));
+  const first = words[0]?.[0] ?? '';
+  const last = words.length > 1 ? (words[words.length - 1]?.[0] ?? '') : '';
+  return `${first}${last}`;
+};
+
+const avatarBg = ['bg-blush', 'bg-mint', 'bg-honey/40', 'bg-berry-soft'];
+
+const rows: Testimonial[][] = [TESTIMONIALS.slice(0, 4), TESTIMONIALS.slice(4)];
+---
+
+<section id="opiniones" class="relative bg-cream" aria-labelledby="opiniones-title">
+  <!-- el rosa de la sección anterior gotea aquí -->
+  <Drip class="text-blush" />
+
+  <div class="mx-auto max-w-6xl px-5 pt-8 text-center md:px-8" data-reveal>
+    <p class="eyebrow justify-center">
+      <Icon name="sparkle" size={15} /> Palabra de goloso
+    </p>
+    <h2
+      id="opiniones-title"
+      class="mt-4 font-display text-[clamp(2.1rem,4.5vw,3.4rem)] font-semibold leading-tight text-ink"
+    >
+      Gente que repite
+    </h2>
+    <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-latte">
+      Lo que cuentan los vecinos cuando la caja llega a casa (y sobrevive al
+      trayecto).
+    </p>
+    <p class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-ink shadow-puff">
+      <Icon name="star" size={16} class="text-berry" />
+      {SITE.rating.value}/5
+      <span class="font-bold text-latte">
+        · {SITE.rating.count} reseñas de vecinos golosos
+      </span>
+    </p>
+  </div>
+
+  <div class="mt-12 space-y-6 pb-24 md:pb-28">
+    {rows.map((row, r) => (
+      <div class="marquee" data-t-row>
+        <div
+          class:list={['marquee-track', { 'is-reverse': r === 1 }]}
+          style={`--marquee-dur: ${r === 1 ? '58s' : '46s'}`}
+        >
+          {[false, true].map((dupe) => (
+            <ul class="flex" aria-hidden={dupe || undefined} data-dupe={dupe || undefined}>
+              {row.map((t, i) => (
+                <li class="mr-6 w-[min(84vw,360px)] shrink-0">
+                  <figure class="card flex h-full flex-col gap-4 p-6 text-left">
+                    <span
+                      class="flex gap-1 text-berry"
+                      role="img"
+                      aria-label="Valoración: 5 de 5 estrellas"
+                    >
+                      {Array.from({ length: 5 }).map(() => (
+                        <Icon name="star" size={15} />
+                      ))}
+                    </span>
+                    <blockquote class="text-[15px] leading-relaxed text-ink">
+                      “{t.quote}”
+                    </blockquote>
+                    <figcaption class="mt-auto flex items-center gap-3 pt-1">
+                      <span
+                        class:list={[
+                          'grid h-11 w-11 place-items-center rounded-full text-sm font-extrabold text-ink/70',
+                          avatarBg[(r * 4 + i) % avatarBg.length],
+                        ]}
+                        aria-hidden="true"
+                      >
+                        {initials(t.name)}
+                      </span>
+                      <span>
+                        <span class="block text-sm font-extrabold text-ink">{t.name}</span>
+                        <span class="block text-xs font-bold text-latte">{t.context}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

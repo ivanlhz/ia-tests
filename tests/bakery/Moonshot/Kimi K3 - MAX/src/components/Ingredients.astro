@@ -1,0 +1,78 @@
+---
+import ImageWithFallback from './ImageWithFallback.astro';
+import { ingredients } from '../data/site';
+---
+
+<section id="secreto" class="relative scroll-mt-24 overflow-hidden bg-plum py-20 text-cream md:py-28" aria-labelledby="secreto-title">
+  <div class="texture-grain pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-raspberry/25 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 md:grid-cols-2 md:px-8">
+    <div data-reveal>
+      <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-raspberry-light">Nuestro secreto</p>
+      <h2 id="secreto-title" class="font-display text-4xl font-black tracking-tight sm:text-5xl">
+        No hay secreto.<br />Hay <em class="not-italic text-butter">ingredientes</em>.
+      </h2>
+      <p class="mt-6 max-w-md leading-relaxed text-cream/80">
+        Cuando alguien nos pregunta qué llevan nuestras tartas, la respuesta aburre: lo mismo que llevaban
+        las de tu abuela, pero elegido con obsesión. Esto es todo lo que entra por la puerta del obrador.
+      </p>
+
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2" role="list">
+        {
+          ingredients.map((ing, i) => (
+            <li
+              data-reveal
+              data-reveal-delay={String(0.15 + i * 0.08)}
+              class="group flex items-start gap-3 rounded-2xl border border-cream/15 bg-cream/5 p-4 backdrop-blur-sm transition-colors duration-300 hover:border-butter/50 hover:bg-cream/10"
+            >
+              <svg viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 shrink-0 text-butter transition-transform duration-300 group-hover:scale-125" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+              <div>
+                <p class="font-bold">{ing.name}</p>
+                <p class="text-sm text-cream/70">{ing.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="relative" data-reveal data-reveal-delay="0.2">
+      <div class="relative mx-auto max-w-md">
+        <ImageWithFallback
+          src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80"
+          alt="Tarta de capas con crema y frutos rojos, vista de corte"
+          class="aspect-[4/5] rounded-[2rem] shadow-2xl shadow-black/40"
+        />
+        <div class="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-cream/20" aria-hidden="true"></div>
+
+        <p
+          data-float
+          data-speed="0.7"
+          class="animate-float absolute -left-4 top-8 rounded-full bg-butter px-4 py-2 text-sm font-bold text-plum shadow-lg md:-left-10"
+          style="--float-rot:-6deg"
+        >
+          vainilla de verdad
+        </p>
+        <p
+          data-float
+          data-speed="1.15"
+          class="animate-float absolute -right-3 top-1/3 rounded-full bg-raspberry px-4 py-2 text-sm font-bold text-cream shadow-lg [animation-delay:0.9s] md:-right-8"
+          style="--float-rot:5deg"
+        >
+          fruta de temporada
+        </p>
+        <p
+          data-float
+          data-speed="0.95"
+          class="animate-float absolute -left-2 bottom-10 rounded-full bg-pistachio px-4 py-2 text-sm font-bold text-cream shadow-lg [animation-delay:1.6s] md:-left-8"
+          style="--float-rot:-4deg"
+        >
+          0 % esencias
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

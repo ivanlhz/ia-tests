@@ -1,0 +1,62 @@
+---
+/**
+ * Divisor de secciones con forma de glaseado goteando, la firma visual de la
+ * referencia. El path se genera en build a partir de una lista de gotas
+ * (centro, semiancho, profundidad), así queda orgánico pero determinista.
+ * Se coloca al INICIO de una sección con el color de la sección anterior,
+ * como si el glaseado de arriba cayera sobre la de abajo.
+ */
+interface Props {
+  /** clase de color del goteo, p. ej. "text-blush" (usa currentColor) */
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+
+interface DripSpec {
+  c: number; // centro x
+  w: number; // semiancho de la lengua
+  d: number; // profundidad de la punta
+}
+
+const SPECS: DripSpec[] = [
+  { c: 70, w: 34, d: 48 },
+  { c: 190, w: 42, d: 96 },
+  { c: 318, w: 30, d: 56 },
+  { c: 448, w: 46, d: 112 },
+  { c: 588, w: 32, d: 50 },
+  { c: 706, w: 40, d: 86 },
+  { c: 828, w: 28, d: 42 },
+  { c: 952, w: 44, d: 104 },
+  { c: 1088, w: 32, d: 60 },
+  { c: 1214, w: 42, d: 92 },
+  { c: 1348, w: 30, d: 52 },
+];
+
+const BASE = 22;
+
+function dripPath(specs: DripSpec[]): string {
+  let d = `M0 0 L1440 0 L1440 ${BASE} `;
+  // recorremos de derecha a izquierda añadiendo cada lengua
+  for (const s of [...specs].reverse()) {
+    const mid = BASE + (s.d - BASE) * 0.55;
+    d += `L${s.c + s.w} ${BASE} `;
+    d += `C${s.c + s.w} ${mid.toFixed(1)}, ${(s.c + s.w * 0.72).toFixed(1)} ${s.d}, ${s.c} ${s.d} `;
+    d += `C${(s.c - s.w * 0.72).toFixed(1)} ${s.d}, ${s.c - s.w} ${mid.toFixed(1)}, ${s.c - s.w} ${BASE} `;
+  }
+  d += `L0 ${BASE} Z`;
+  return d;
+}
+
+const path = dripPath(SPECS);
+---
+
+<svg
+  class={`block w-full -mt-px ${className}`}
+  viewBox="0 0 1440 132"
+  fill="none"
+  aria-hidden="true"
+>
+  <!-- capa trasera, más profunda y translúcida, para dar volumen -->
+  <path d={path} fill="currentColor" opacity="0.45" transform="translate(0 12)"></path>
+  <path d={path} fill="currentColor"></path>
+</svg>

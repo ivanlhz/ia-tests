@@ -1,0 +1,84 @@
+---
+import { contact } from '../data/site';
+---
+
+<section id="contacto" class="relative scroll-mt-24 overflow-hidden bg-cream-dark py-20 md:py-28" aria-labelledby="contacto-title">
+  <div aria-hidden="true" class="pointer-events-none absolute -right-32 -top-20 h-96 w-96 rounded-full bg-raspberry-light/40 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-6xl px-5 md:px-8">
+    <div class="grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
+      <div data-reveal>
+        <h2 id="contacto-title" class="font-display text-4xl font-black tracking-tight sm:text-6xl">
+          ¿Hablamos de <em class="not-italic text-raspberry">tu tarta</em>?
+        </h2>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-plum-soft">
+          Cumpleaños, bodas, martes que necesitan arreglo. Cuéntanos qué celebras y te proponemos algo
+          que no se olvida. Encargos con 48 horas; tartas de boda con dos semanas y una cata.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href={`mailto:${contact.email}?subject=${encodeURIComponent('Quiero encargar')}`}
+            class="rounded-full bg-raspberry px-7 py-3.5 font-bold text-cream shadow-xl shadow-raspberry/30 transition-all duration-300 hover:-translate-y-1 hover:bg-raspberry-dark"
+          >
+            Escribir un correo
+          </a>
+          <a
+            href={`tel:${contact.phoneHref}`}
+            class="rounded-full border-2 border-plum/20 bg-white/60 px-7 py-3.5 font-bold transition-all duration-300 hover:-translate-y-1 hover:border-raspberry hover:text-raspberry"
+          >
+            {contact.phone}
+          </a>
+        </div>
+      </div>
+
+      <address data-reveal data-reveal-delay="0.15" class="rounded-[2rem] bg-plum p-8 not-italic text-cream shadow-2xl shadow-plum/30 md:p-10">
+        <p class="font-display text-2xl font-bold">{contact.name}</p>
+        <dl class="mt-6 space-y-5 text-sm">
+          <div class="flex gap-3">
+            <dt class="text-raspberry-light" aria-label="Dirección">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </dt>
+            <dd>{contact.street}<br />{contact.city}</dd>
+          </div>
+          <div class="flex gap-3">
+            <dt class="text-raspberry-light" aria-label="Horario">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </dt>
+            <dd>
+              {contact.hours.map((h) => (
+                <span class="block">{h}</span>
+              ))}
+            </dd>
+          </div>
+          <div class="flex gap-3">
+            <dt class="text-raspberry-light" aria-label="Correo">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </dt>
+            <dd>
+              <a href={`mailto:${contact.email}`} class="underline decoration-raspberry-light/50 underline-offset-4 transition-colors hover:text-raspberry-light">
+                {contact.email}
+              </a>
+            </dd>
+          </div>
+          <div class="flex gap-3">
+            <dt class="text-raspberry-light" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </dt>
+            <dd>
+              <a href={contact.instagram} rel="noopener" class="underline decoration-raspberry-light/50 underline-offset-4 transition-colors hover:text-raspberry-light">
+                {contact.instagramUser}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </address>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-plum py-8 text-cream/70">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-sm md:flex-row md:px-8">
+    <p>© 2026 {contact.name}. Horneado con paciencia en Madrid.</p>
+    <p class="font-display italic">“La prisa y el hojaldre nunca se llevaron bien.”</p>
+  </div>
+</footer>

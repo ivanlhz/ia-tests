@@ -1,0 +1,43 @@
+---
+import type { Product } from "../data/site";
+import { orderLink } from "../data/site";
+
+interface Props {
+  product: Product;
+  index: number;
+}
+
+const { product, index } = Astro.props;
+const href = orderLink(`Hola Miga Mía, me interesa ${product.name}. ¿Me contáis opciones?`);
+---
+
+<article class="product-card reveal" style={`--product-index:${index}`}>
+  <a class="product-card__image-link" href={href} target="_blank" rel="noreferrer" aria-label={`Pedir ${product.name} por WhatsApp`}>
+    <span class="product-card__image-wrap">
+      <img
+        class="product-card__image parallax-image"
+        src={product.image}
+        alt={product.alt}
+        width="900"
+        height="1125"
+        loading="lazy"
+        decoding="async"
+        data-fallback={product.fallback}
+        style={`object-position:${product.position ?? "50% 50%"}`}
+      />
+      <span class="product-card__number" aria-hidden="true">{product.number}</span>
+    </span>
+  </a>
+  <div class="product-card__body">
+    <div>
+      <p class="product-card__name"><span aria-hidden="true">{product.number} — </span>{product.name}</p>
+      <p class="product-card__flavor">{product.flavor}</p>
+    </div>
+    <div class="product-card__buy">
+      <p class="product-card__price">{product.price}</p>
+      <a class="text-button" href={href} target="_blank" rel="noreferrer">
+        Pedir esta <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</article>

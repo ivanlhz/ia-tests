@@ -1,0 +1,31 @@
+---
+import SparkleStar from './SparkleStar.astro';
+
+const items = [
+  'Horneado del día',
+  'Masa madre propia',
+  'Fruta de temporada',
+  'Sin conservantes',
+  'Encargos creativos',
+  'Obrador en La Latina',
+];
+---
+
+<!-- banda decorativa: repite mensajes ya presentes en la página -->
+<div
+  class="marquee relative z-10 -my-5 -rotate-[1.3deg] scale-x-[1.03] bg-berry-deep py-3.5 shadow-puff"
+  aria-hidden="true"
+>
+  <div class="marquee-track" style="--marquee-dur: 38s">
+    {[false, true].map((dupe) => (
+      <ul class="flex items-center" data-dupe={dupe || undefined}>
+        {items.map((t) => (
+          <li class="flex items-center gap-7 whitespace-nowrap pr-7 text-sm font-extrabold uppercase tracking-[0.24em] text-cream">
+            {t}
+            <SparkleStar class="w-3.5 text-berry-soft" />
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,395 @@
+@import 'tailwindcss';
+
+/* Tipografías autoalojadas (cero peticiones externas para las fuentes) */
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/nunito-sans';
+
+/* ---------------------------------------------------------------------------
+   Tokens de marca — la paleta sale de la dirección visual de referencia:
+   cremas cálidas, rosa empolvado y un frambuesa vivo, con tinta chocolate.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-cream: #fff9f5;
+  --color-shell: #fff1ea;
+  --color-blush: #ffe9e6;
+  --color-blush-deep: #fbd3cd;
+
+  --color-berry: #d63963; /* decorativo y titulares grandes */
+  --color-berry-deep: #c22a56; /* acciones: 5.4:1 sobre blanco */
+  --color-berry-dark: #8f1b41; /* texto pequeño sobre claros: 7:1 */
+  --color-berry-soft: #f6b9c6; /* acentos sobre fondo oscuro */
+
+  --color-ink: #43302b; /* texto principal, marrón espresso */
+  --color-cocoa: #2e1f1b; /* fondo del cierre */
+  --color-latte: #6e5a54; /* texto secundario: 6:1 sobre crema */
+
+  --color-leaf: #5f8f52;
+  --color-mint: #cdeabf;
+  --color-honey: #f2b84b;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Nunito Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-puff: 0 16px 40px -18px rgb(143 27 65 / 0.22);
+  --shadow-puff-lg: 0 30px 70px -28px rgb(143 27 65 / 0.32);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* deja sitio a la nav fija al navegar por anclas */
+    scroll-padding-top: 5.75rem;
+  }
+
+  body {
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-berry);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-berry-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Componentes propios. Van en @layer components para que las utilidades de
+   Tailwind (capa utilities, posterior) puedan sobreescribirlos puntualmente.
+--------------------------------------------------------------------------- */
+@layer components {
+  /* enlace para saltar al contenido (accesibilidad con teclado) */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-300%);
+    transition: transform 0.3s var(--ease-soft);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    transition:
+      background-color 0.3s var(--ease-soft),
+      border-color 0.3s var(--ease-soft),
+      color 0.3s var(--ease-soft),
+      transform 0.3s var(--ease-soft),
+      box-shadow 0.3s var(--ease-soft);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-lg {
+    padding: 1.05rem 2.1rem;
+    font-size: 1.05rem;
+  }
+  .btn-berry {
+    background: var(--color-berry-deep);
+    color: #fff;
+    box-shadow: var(--shadow-puff);
+  }
+  .btn-berry:hover {
+    background: var(--color-berry-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-puff-lg);
+  }
+  .btn-ghost {
+    border: 2px solid rgb(67 48 43 / 0.18);
+    color: var(--color-ink);
+    background: rgb(255 255 255 / 0.55);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-berry-deep);
+    color: var(--color-berry-dark);
+    transform: translateY(-2px);
+  }
+  .btn-outline-cream {
+    border: 2px solid rgb(255 249 245 / 0.35);
+    color: var(--color-cream);
+  }
+  .btn-outline-cream:hover {
+    border-color: rgb(255 249 245 / 0.7);
+    background: rgb(255 249 245 / 0.08);
+    transform: translateY(-2px);
+  }
+  /* la flecha de los botones se desliza al pasar el ratón */
+  .btn .arr {
+    transition: transform 0.3s var(--ease-soft);
+  }
+  .btn:hover .arr {
+    transform: translateX(4px);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    font-weight: 900;
+    color: var(--color-berry-deep);
+  }
+
+  /* forma orgánica "blob" para enmarcar fotos */
+  .blob {
+    border-radius: 54% 46% 58% 42% / 48% 55% 45% 52%;
+  }
+  .anim-blob {
+    animation: blobmorph 16s ease-in-out infinite alternate;
+  }
+
+  /* fondo cálido mientras cargan (o si fallan) las imágenes remotas */
+  .img-shell {
+    background: linear-gradient(
+      140deg,
+      var(--color-blush) 0%,
+      var(--color-shell) 55%,
+      var(--color-cream) 100%
+    );
+  }
+
+  /* tarjeta base */
+  .card {
+    background: #fff;
+    border-radius: 1.6rem;
+    box-shadow: var(--shadow-puff);
+  }
+
+  /* ------------------------------------------------------- marquesina */
+  .marquee {
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-dur, 44s) linear infinite;
+  }
+  .marquee-track.is-reverse {
+    animation-direction: reverse;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .spin-slow {
+    animation: spinslow 16s linear infinite;
+  }
+
+  /* ------------------------------------------------- navegación fija */
+  .nav-shell {
+    transition:
+      background-color 0.35s var(--ease-soft),
+      box-shadow 0.35s var(--ease-soft),
+      border-color 0.35s var(--ease-soft),
+      padding 0.35s var(--ease-soft);
+    border-bottom: 1px solid transparent;
+  }
+  .is-scrolled .nav-shell {
+    background: rgb(255 249 245 / 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: rgb(251 211 205 / 0.8);
+    box-shadow: 0 12px 32px -22px rgb(67 48 43 / 0.35);
+  }
+
+  .nav-link {
+    position: relative;
+    padding-block: 0.25rem;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--color-berry-deep);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-soft);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* -------------------------------------------------- menú móvil */
+  .menu-dialog {
+    inset: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    padding: 0;
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+  .menu-dialog::backdrop {
+    background: transparent;
+  }
+  .menu-dialog[open] {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.4s var(--ease-soft),
+      transform 0.4s var(--ease-soft);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+  }
+  .menu-dialog .m-item {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+      opacity 0.55s var(--ease-soft),
+      translate 0.55s var(--ease-soft);
+    transition-delay: calc(70ms * var(--i, 0));
+  }
+  .menu-dialog[open] .m-item {
+    opacity: 1;
+    translate: 0 0;
+  }
+  body:has(.menu-dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/* ------------------------------------------------------------ keyframes */
+@keyframes blobmorph {
+  0% {
+    border-radius: 54% 46% 58% 42% / 48% 55% 45% 52%;
+  }
+  50% {
+    border-radius: 46% 54% 44% 56% / 55% 45% 58% 42%;
+  }
+  100% {
+    border-radius: 58% 42% 52% 48% / 44% 58% 46% 56%;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes spinslow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Estados iniciales de animación.
+   Solo se aplican cuando <html> lleva la clase `anim`, que un script inline
+   añade únicamente si hay JS y el usuario NO prefiere movimiento reducido.
+   Sin JS o con "reduced motion" todo el contenido es visible desde el HTML.
+   (Sin capa a propósito: GSAP los pisa con estilos inline al animar.)
+--------------------------------------------------------------------------- */
+/*
+ * Reveals de scroll: un IntersectionObserver añade `.is-in` y esta transición
+ * hace el resto. Inmune a saltos por ancla y a recálculos de layout.
+ */
+html.anim :is([data-reveal], [data-reveal-child]) {
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity 0.85s var(--ease-soft),
+    translate 0.85s var(--ease-soft);
+  transition-delay: calc(90ms * var(--stagger, 0));
+}
+html.anim [data-reveal].is-in,
+html.anim [data-reveal-group].is-in [data-reveal-child] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* chips de ingredientes: hasta lg entran en cascada como los reveals… */
+@media (max-width: 1023.98px) {
+  html.anim [data-chip] {
+    opacity: 0;
+    translate: 0 26px;
+    transition:
+      opacity 0.8s var(--ease-soft),
+      translate 0.8s var(--ease-soft);
+    transition-delay: calc(80ms * var(--stagger, 0));
+  }
+  html.anim [data-secret-chips].is-in [data-chip] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+/* …y en escritorio los gobierna el pin de GSAP (estado inicial sin transición) */
+@media (min-width: 1024px) {
+  html.anim [data-chip],
+  html.anim [data-line] {
+    opacity: 0;
+  }
+}
+
+/* elementos del hero: los coreografía GSAP en una timeline de entrada */
+html.anim [data-hero-fade],
+html.anim [data-hero-float],
+html.anim [data-hero-chip] {
+  opacity: 0;
+}
+html.anim .hero-line {
+  transform: translateY(112%);
+}
+/* el subrayado del hero se dibuja de izquierda a derecha (pathLength=1) */
+html.anim [data-squiggle] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* --------------------------------------------------- movimiento reducido */
+/* Sin capa a propósito: estas reglas deben ganar a todo lo demás. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+  }
+  /* sin bucle infinito no hacen falta los duplicados de la marquesina */
+  .marquee [data-dupe] {
+    display: none;
+  }
+}

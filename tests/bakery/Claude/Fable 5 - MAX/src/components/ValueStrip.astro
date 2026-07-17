@@ -1,0 +1,57 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import Drip from './Drip.astro';
+import LeafSprig from './LeafSprig.astro';
+
+const values: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'oven',
+    title: 'Horneado del día',
+    text: 'El horno se enciende a las 6:00 y lo que ves salió de él esta mañana. Nada de vitrinas tristes.',
+  },
+  {
+    icon: 'wheat',
+    title: 'Ingredientes de verdad',
+    text: 'Mantequilla de pueblo, huevos camperos y fruta de temporada. Cero premezclas, cero sobres misteriosos.',
+  },
+  {
+    icon: 'hat',
+    title: 'Hecho a tu manera',
+    text: '¿Sin gluten, sin lactosa, con dinosaurios trepando el glaseado? Cuéntanos la idea y la horneamos contigo.',
+  },
+];
+---
+
+<section class="relative bg-cream" aria-labelledby="valores-title">
+  <!-- el glaseado del hero gotea sobre esta sección -->
+  <Drip class="text-blush" />
+
+  <h2 id="valores-title" class="sr-only">Por qué Migaja</h2>
+
+  <span
+    class="pointer-events-none absolute right-[3%] top-28 hidden w-9 lg:block"
+    data-parallax="-90"
+    aria-hidden="true"
+  >
+    <span class="block rotate-45" data-float><LeafSprig class="w-full" /></span>
+  </span>
+
+  <ul
+    class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3 md:gap-8 md:px-8 md:py-16"
+    data-reveal-group
+  >
+    {values.map((v, i) => (
+      <li
+        class="flex flex-col items-center gap-4 text-center"
+        data-reveal-child
+        style={`--stagger:${i}`}
+      >
+        <span class="blob grid h-16 w-16 place-items-center bg-blush text-berry-deep">
+          <Icon name={v.icon} size={30} />
+        </span>
+        <h3 class="font-display text-2xl font-semibold text-ink">{v.title}</h3>
+        <p class="max-w-xs text-[15px] leading-relaxed text-latte">{v.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>

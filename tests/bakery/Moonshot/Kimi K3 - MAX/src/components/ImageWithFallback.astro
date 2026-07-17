@@ -1,0 +1,36 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  imgClass?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'auto';
+}
+
+const { src, alt, class: cls = '', imgClass = '', loading = 'lazy', fetchpriority = 'auto' } = Astro.props;
+---
+
+<div class={`relative overflow-hidden bg-cream-dark ${cls}`}>
+  <!-- Fallback shown if the image fails: gradient + pastry glyph, never a broken frame -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-cream-dark via-raspberry-light/40 to-butter/50"
+  >
+    <svg viewBox="0 0 64 64" class="h-1/3 w-1/3 text-raspberry/50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 40h44v8a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6v-8Z" fill="currentColor" fill-opacity=".15"/>
+      <path d="M14 40c0-8 4-14 9-16m27 16c0-8-4-14-9-16"/>
+      <path d="M23 24c1-6 5-9 9-9s8 3 9 9"/>
+      <circle cx="32" cy="10" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
+  <img
+    src={src}
+    alt={alt}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding="async"
+    class={`relative h-full w-full object-cover ${imgClass}`}
+    onerror="this.remove()"
+  />
+</div>

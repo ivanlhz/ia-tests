@@ -1,0 +1,213 @@
+---
+import { CATEGORIES, PRODUCTS, type Product } from '../data/products';
+import { orderUrl } from '../data/site';
+import { formatPrice } from '../lib/format';
+import SmartImage from './SmartImage.astro';
+import Icon from './Icon.astro';
+import Berry from './Berry.astro';
+
+const priceLabel = (p: Product): string => {
+  if (p.priceMode === 'desde') return `desde ${formatPrice(p.price)}`;
+  if (p.priceMode === 'unidad') return `${formatPrice(p.price)} / ud`;
+  return formatPrice(p.price);
+};
+---
+
+<section
+  id="carta"
+  class="relative bg-cream pb-24 pt-8 md:pb-32"
+  aria-labelledby="carta-title"
+>
+  <span
+    class="pointer-events-none absolute right-[2.5%] top-[46%] hidden w-10 xl:block"
+    data-parallax="-140"
+    aria-hidden="true"
+  >
+    <span class="block rotate-[22deg]" data-float><Berry class="w-full" /></span>
+  </span>
+
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <p class="eyebrow justify-center">
+        <Icon name="sparkle" size={15} /> La vitrina
+      </p>
+      <h2
+        id="carta-title"
+        class="mt-4 font-display text-[clamp(2.1rem,4.5vw,3.4rem)] font-semibold leading-tight text-ink"
+      >
+        La carta de esta semana
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-latte">
+        Cambia con la temporada y con nuestras ocurrencias. Todo se hornea el
+        mismo día que te lo llevas.
+      </p>
+    </div>
+
+    <div class="mt-9 flex justify-center" data-reveal>
+      <div
+        class="relative inline-flex flex-wrap justify-center gap-1 rounded-full border border-blush-deep bg-white p-1.5 shadow-puff"
+        data-tabs
+      >
+        <span
+          class="absolute rounded-full bg-berry-deep"
+          data-tab-indicator
+          aria-hidden="true"
+          style="left:0;top:0;width:0;height:0"
+        >
+        </span>
+        {CATEGORIES.map((c, i) => (
+          <button
+            type="button"
+            class="relative z-10 rounded-full px-5 py-2.5 text-sm font-extrabold text-ink transition-colors duration-300 aria-pressed:text-white"
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-tab={c.id}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+    </div>
+    <p class="sr-only" role="status" data-tab-status></p>
+
+    <ul
+      class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3"
+      data-grid
+      data-reveal-group
+    >
+      {PRODUCTS.map((p, i) => (
+        <li data-cat={p.category} data-reveal-child style={`--stagger:${i % 6}`}>
+          <article class="group card relative flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-puff-lg">
+            <div class="img-shell relative aspect-[4/3] overflow-hidden">
+              <SmartImage
+                image={p.image}
+                w={520}
+                h={390}
+                class="h-full w-full transition-transform duration-700 [transition-timing-function:var(--ease-soft)] group-hover:-rotate-1 group-hover:scale-[1.06]"
+              />
+              {p.badge && (
+                <span class="absolute left-4 top-4 rounded-full bg-cream/95 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-berry-dark shadow-puff">
+                  {p.badge}
+                </span>
+              )}
+            </div>
+            <div class="flex flex-1 flex-col gap-2 p-6">
+              <h3 class="font-display text-[1.45rem] font-semibold text-ink">
+                {p.name}
+              </h3>
+              <p class="text-[15px] leading-relaxed text-latte">{p.description}</p>
+              <div class="mt-auto flex items-center justify-between gap-3 pt-4">
+                <p class="text-lg font-extrabold text-berry-dark">
+                  {priceLabel(p)}
+                </p>
+                <a
+                  class="btn btn-berry !px-5 !py-2.5 !text-sm"
+                  href={orderUrl(p.name)}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Encargar ${p.name} por WhatsApp`}
+                >
+                  Encargar <Icon name="arrow-right" size={16} class="arr" />
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-10 text-center text-sm font-bold text-latte" data-reveal>
+      * Encargos con 48 h de antelación. ¿Alergias o intolerancias?{' '}
+      <a
+        class="text-berry-dark underline decoration-berry-soft decoration-2 underline-offset-4 transition-colors hover:text-berry"
+        href={orderUrl('una versión sin gluten o sin lactosa')}
+        target="_blank"
+        rel="noopener"
+      >
+        Escríbenos
+      </a>{' '}
+      y lo adaptamos.
+    </p>
+  </div>
+</section>
+
+<script>
+  import { gsap, Flip, motionOK } from '../lib/gsap';
+
+  const wrap = document.querySelector<HTMLElement>('[data-tabs]');
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const status = document.querySelector<HTMLElement>('[data-tab-status]');
+
+  if (wrap && grid) {
+    const tabs = Array.from(wrap.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+    const ind = wrap.querySelector<HTMLElement>('[data-tab-indicator]');
+    const items = Array.from(grid.querySelectorAll<HTMLElement>('li[data-cat]'));
+
+    // píldora deslizante bajo la pestaña activa
+    const placeIndicator = (btn: HTMLButtonElement, animate: boolean) => {
+      if (!ind) return;
+      const pos = {
+        left: btn.offsetLeft,
+        top: btn.offsetTop,
+        width: btn.offsetWidth,
+        height: btn.offsetHeight,
+      };
+      if (animate && motionOK()) {
+        gsap.to(ind, { ...pos, duration: 0.45, ease: 'power3.out' });
+      } else {
+        gsap.set(ind, pos);
+      }
+    };
+
+    // filtrado con animación FLIP: las tarjetas viajan a su nueva posición
+    const applyFilter = (cat: string) => {
+      const showAll = cat === 'todo';
+      const toggle = () =>
+        items.forEach((li) =>
+          li.classList.toggle('hidden', !showAll && li.dataset.cat !== cat)
+        );
+
+      if (motionOK()) {
+        const state = Flip.getState(items);
+        toggle();
+        Flip.from(state, {
+          duration: 0.55,
+          ease: 'power2.inOut',
+          stagger: 0.02,
+          absolute: true,
+          onEnter: (els) =>
+            gsap.fromTo(
+              els,
+              { opacity: 0, scale: 0.92 },
+              { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' }
+            ),
+          onLeave: (els) =>
+            gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.3 }),
+        });
+      } else {
+        toggle();
+      }
+
+      const n = items.filter((li) => !li.classList.contains('hidden')).length;
+      if (status) {
+        status.textContent = `Mostrando ${n} ${n === 1 ? 'producto' : 'productos'}`;
+      }
+    };
+
+    tabs.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        tabs.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        placeIndicator(btn, true);
+        applyFilter(btn.dataset.tab ?? 'todo');
+      })
+    );
+
+    // posición inicial + recolocación cuando cambian métricas (fuentes, resize)
+    const reposition = () => {
+      const active = tabs.find((b) => b.getAttribute('aria-pressed') === 'true');
+      if (active) placeIndicator(active, false);
+    };
+    reposition();
+    window.addEventListener('resize', reposition);
+    document.fonts?.ready.then(reposition);
+  }
+</script>

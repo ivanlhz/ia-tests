@@ -1,0 +1,20 @@
+---
+/** Hojita de menta decorativa. */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <path
+    d="M24 4c12 10 16 26 0 40C8 30 12 14 24 4z"
+    fill="var(--color-leaf, #5f8f52)"
+  />
+  <path
+    d="M24 10v28M24 18c-3-1-5-3-6-6M24 18c3-1 5-3 6-6M24 27c-3.5-1-6-3.5-7-7M24 27c3.5-1 6-3.5 7-7"
+    stroke="var(--color-mint, #cdeabf)"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  ></path>
+</svg>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://migaja.es/sitemap-index.xml

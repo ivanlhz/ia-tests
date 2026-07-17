@@ -1,0 +1,42 @@
+---
+import type { ValueIcon as ValueIconName } from "../data/site";
+
+interface Props {
+  name: ValueIconName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg class="value-icon" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+  {name === "piping" && (
+    <>
+      <path d="M36 17c8-5 20-2 25 6l-5 10-12 3-11-9 3-10Z" />
+      <path d="m34 28 22 8-17 35-10-4 5-39Z" />
+      <path d="m29 67 10 4-8 8-6-3 4-9Z" />
+      <path d="M18 84c7-8 12 8 20 0s13 8 21 0 13 7 20-1" />
+      <path d="m43 19 10 13M35 23l13 10M51 17l5 12" />
+    </>
+  )}
+  {name === "ingredients" && (
+    <>
+      <path d="M30 78V24M30 69c-9-7-13-14-12-21 8 1 12 6 12 14M30 56c10-7 14-14 13-21-8 1-12 6-13 14M30 42c-7-6-9-12-8-18 6 2 9 6 8 12" />
+      <path d="M63 48c12 0 19 9 19 21S74 86 63 86 44 81 44 69s7-21 19-21Z" />
+      <path d="M57 48c0-5 3-9 7-12" />
+    </>
+  )}
+  {name === "calendar" && (
+    <>
+      <rect x="17" y="22" width="62" height="58" rx="4" />
+      <path d="M17 38h62M30 15v15M66 15v15" />
+      <path d="M48 66s-13-7-13-16c0-8 10-10 13-3 3-7 13-5 13 3 0 9-13 16-13 16Z" />
+    </>
+  )}
+  {name === "bicycle" && (
+    <>
+      <circle cx="27" cy="66" r="15" /><circle cx="72" cy="66" r="15" />
+      <path d="m27 66 13-24 13 24H27Zm26 0 12-32M40 42h-9M53 66h19L58 46H40M63 34h9M19 42h16" />
+      <path d="M61 26h19v15H61zM65 26c2-6 6-8 9-4M69 26c-1-7-5-9-8-7" />
+    </>
+  )}
+</svg>

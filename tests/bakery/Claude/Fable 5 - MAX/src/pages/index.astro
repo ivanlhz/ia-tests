@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import ValueStrip from '../components/ValueStrip.astro';
+import Catalog from '../components/Catalog.astro';
+import MarqueeBand from '../components/MarqueeBand.astro';
+import Secret from '../components/Secret.astro';
+import Testimonials from '../components/Testimonials.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE, orderUrl } from '../data/site';
+import { PRODUCTS } from '../data/products';
+import { IMG, imgUrl } from '../data/images';
+
+// Datos estructurados: negocio local + carta de productos con ofertas.
+const bakeryLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  '@id': `${SITE.url}#obrador`,
+  name: SITE.legalName,
+  url: SITE.url,
+  image: imgUrl(IMG.coqueta, 1200, 630, 80),
+  telephone: SITE.phoneDisplay,
+  email: SITE.email,
+  servesCuisine: 'Repostería artesana',
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.locality,
+    postalCode: SITE.address.postalCode,
+    addressCountry: SITE.address.country,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:00',
+      closes: '20:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Sunday',
+      opens: '09:00',
+      closes: '15:00',
+    },
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    reviewCount: SITE.rating.count,
+  },
+};
+
+const catalogLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Carta de Migaja',
+  itemListElement: PRODUCTS.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Product',
+      name: p.name,
+      description: p.description,
+      image: imgUrl(p.image, 800, 600),
+      offers: {
+        '@type': 'Offer',
+        price: p.price.toFixed(2),
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        url: orderUrl(p.name),
+      },
+    },
+  })),
+};
+---
+
+<Base jsonLd={[bakeryLd, catalogLd]}>
+  <Nav />
+  <main id="contenido">
+    <Hero />
+    <ValueStrip />
+    <Catalog />
+    <MarqueeBand />
+    <Secret />
+    <Testimonials />
+  </main>
+  <SiteFooter />
+</Base>

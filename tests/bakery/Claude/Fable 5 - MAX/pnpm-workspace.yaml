@@ -1,0 +1,5 @@
+# pnpm >= 10 bloquea los build scripts de dependencias por defecto.
+# esbuild y sharp son de confianza y necesarios (Astro los usa internamente).
+allowBuilds:
+  esbuild: true
+  sharp: true

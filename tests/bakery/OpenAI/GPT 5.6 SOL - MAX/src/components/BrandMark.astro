@@ -1,0 +1,16 @@
+---
+interface Props {
+  light?: boolean;
+  compact?: boolean;
+}
+
+const { light = false, compact = false } = Astro.props;
+---
+
+<span class:list={["brand-mark", { "brand-mark--light": light, "brand-mark--compact": compact }]} aria-label="Miga Mía">
+  <span>Miga Mía</span>
+  <svg aria-hidden="true" viewBox="0 0 42 20" fill="none">
+    <path d="M4 13c5-1 9-4 12-9M17 13c3-2 6-3 10-3M29 7c3-2 6-2 9-1" />
+    <path d="M15 5l-1-3M27 10l2-4M38 6l2-2" />
+  </svg>
+</span>

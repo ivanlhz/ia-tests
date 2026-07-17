@@ -8,6 +8,25 @@ https://platform.kimi.ai/docs/guide/claude-code-kimi
 **This spends real money** (paid API, not a subscription). That's intentional:
 it's the only row of the experiment with an indisputable euro figure.
 
+**Launch with `--safe-mode`, and this is not optional.** Two reasons:
+
+- **Privacy.** Without it, Claude Code loads your global `~/.claude/CLAUDE.md`,
+  which tells it to read your agent-os identity, preferences and memory. On this
+  run that context would be **sent to Moonshot** (a third-party API). Safe mode
+  drops the global CLAUDE.md, skills, MCP and subagents entirely, so nothing of
+  your agent-os leaves the machine.
+- **A fair comparison.** With the global harness off, no design skill fires to
+  help one model and not another. All runs are vanilla Claude Code. For the same
+  reason the **Fable run must also use `--safe-mode`** — otherwise Fable vs Kimi
+  stops being a pure-model comparison.
+
+Safe mode keeps auth and the built-in tools, and does NOT relocate the logs, so
+`measure.py` / `whichmodel.py` keep working with no change.
+
+Neither Desktop nor a bare terminal env matters here: the Desktop app ignores
+`ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` (can't reach Moonshot) and doesn't
+write the `~/.claude/projects` JSONL that `measure.py` reads. Use the CLI.
+
 ## Before launching
 
 1. API key from https://platform.kimi.ai
@@ -42,11 +61,21 @@ copy .claude\settings.local.json.example .claude\settings.local.json
 And from then on, from THIS directory:
 
 ```powershell
-claude
+claude --safe-mode
 ```
 
 The `cwd` is the measurement key (`measure.py` filters by it) and also what
 makes these settings load. Launching from elsewhere breaks both.
+
+**One unknown the pre-flight resolves:** `--safe-mode` disables a lot, and the
+docs don't make clear whether it still reads this project `settings.json` `env`
+block. If it doesn't, the routing to Moonshot won't apply and Claude Code falls
+back to Anthropic — the exact silent-poison failure below. You don't need to
+resolve this in advance: the mandatory pre-flight catches it. If it turns out
+safe mode ignores `settings.json`, the fallback is to export the same variables
+as **process** env vars in the shell before `claude --safe-mode` (never `setx`:
+persisting them would point your next Fable session at Moonshot). The variable
+names are exactly the keys in `.claude/settings.json`.
 
 ## Verify it really is Kimi
 
@@ -90,7 +119,7 @@ neither is worth risking the real run over.
 
 Before the real run: copy this directory to a temporary one OUTSIDE the repo
 (if `.claude/settings.json` only loaded from a repo root, `git init` it), launch
-`claude`, say "hi", exit, and:
+`claude --safe-mode`, say "hi", exit, and:
 
 ```
 uv run python whichmodel.py <that-temp-dir>

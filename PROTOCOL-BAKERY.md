@@ -79,6 +79,13 @@ Anthropic's 1,25x/2x), so `measure.py` bills writes at flat input price.
 
 1. **A fresh session per run**, from the model's directory. Nothing else in
    that session.
+   - The two **Claude Code runs (Fable and Kimi) launch with `--safe-mode`**:
+     no global `~/.claude/CLAUDE.md`, no agent-os, no skills, no MCP, no
+     subagents. Two reasons: it keeps the harness identical across both (a fair
+     pure-model comparison) and, on Kimi, it stops your agent-os memory from
+     being shipped to Moonshot. This is a deliberate difference from exp. 1,
+     which ran with the full global harness. Note it when comparing across
+     experiments.
 2. **The input is `brief.md` pasted whole + `reference.jpg` attached.** No
    edits, no added verbal context. All three models have native vision.
 3. **Same starting point**: empty directory (the model does the scaffold).

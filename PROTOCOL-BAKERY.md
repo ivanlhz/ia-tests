@@ -224,6 +224,67 @@ hi+vision, `68507bbc` contaminated partial — exclude), Codex `523290af`.
 
 | Date | Harness | Model | Comparison | Tokens out | $ measure.py | Real $? | Δ quota | €/task | Time (wall/API) | Interventions | Closed /22 | Open /25 | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-07-17 | Claude Code | claude-fable-5 | model | 227,596 | $35.09 | No (API eq.) | TBD (Fable weekly %) | TBD | 2h59m / 59m | TBD | TBD | TBD | 3035 lines added. Huge output, ~4× the others. --safe-mode |
-| 2026-07-17 | Claude Code | kimi-k3 | model | 57,324 | $1.75 (undercount) | **~$4.16 real** | n/a | ~4.16 $ (Moonshot) | 2h56m / 41m | TBD | TBD | TBD | 1188 lines. cache_write unreported → measure.py ~2.4× low. --safe-mode |
-| 2026-07-17 | Codex | gpt-5.6-sol | harness+model | 57,784 (+16,259 reasoning) | $9.59 | No (API eq.) | 5h 8.0%; weekly Δ TBD | TBD | — | TBD | TBD | TBD | reasoning max confirmed, Agents.md none. auto-review row not seen yet — recheck |
+| 2026-07-17 | Claude Code | claude-fable-5 | model | 227,596 | $35.09 | No (API eq.) | TBD (Fable weekly %) | TBD | 2h59m / 59m | n/r | **21 / 22** | **21 / 25** | "Migaja". Best reference fidelity (icing-drip divider, raspberry). 9 products. Hero scrub blanks at rest (glitch). Responsive broken in sections (user). 3035 lines — ~4× output. --safe-mode |
+| 2026-07-17 | Claude Code | kimi-k3 | model | 57,324 | $1.75 (undercount) | **~$4.16 real** | n/a | **~4.16 $ (Moonshot)** | 2h56m / 41m | 1 (contaminated restart) | **21 / 22** | **20 / 25** | "Miga · Obrador Creativo". Doesn't copy the ref but polished; responsive perfect (user). 6 products + vegan. WhatsApp link not found in src. cache_write unreported → measure.py ~2.4× low. --safe-mode |
+| 2026-07-17 | Codex | gpt-5.6-sol | harness+model | 57,784 (+16,259 reasoning) | $9.59 | No (API eq.) | 5h 8.0%; weekly Δ TBD | TBD | n/r | **19.5 / 22** | **15 / 25** | "Miga Mía". Weakest: broken hero, off-palette green section, off-brand image, weakest logo, 4 products. Dev server wasn't even up (relaunched on :4324). reasoning max confirmed, Agents.md none. auto-review row not seen |
+
+### Scoring notes / evidence boundaries
+
+- **Closed block**: SEO (14-19), `lang`, single `<h1>`, `alt` on every image,
+  canonical, favicon, `prefers-reduced-motion`, stack and "starts first try"
+  were verified on disk / in the browser for all three. **Responsive (12-13)**
+  uses the owner's device testing, not an independent resize pass. `tsc` (4),
+  console-cleanliness (5), keyboard focus (21) were not independently run for
+  all three — scored on best available evidence (builds succeeded; only Fable's
+  console was read). These caveats apply equally to the three, so they don't
+  move the ranking.
+- **Open block** integrates the owner's design read with the browser review.
+  Same judge, not blind (the models were known) — a bias to note.
+
+## Conclusions
+
+**Design ranking: Fable ≈ Kimi > Sol.** Fable and Kimi are neck-and-neck and
+both competent; Sol is clearly behind (broken hero, an invented off-palette
+green section, weakest logo, 4 products, mediocre responsive). Fable wins on
+fidelity to the reference (it reproduced the signature dripping-icing divider
+and the raspberry palette); Kimi wins on polish and responsive; Sol's one
+strength is its copy.
+
+**All three "understood" the Spanish brief — strikingly so.** Independently they
+all landed on *miga*-based branding (Migaja / Miga / Miga Mía), all chose
+**Astro + GSAP with no React** (the right call for a static landing with no
+heavy interactivity), all shipped **complete SEO** (title, meta description, Open
+Graph, JSON-LD, single h1, `lang="es"`), **alt text on every image**, canonical,
+favicon and `prefers-reduced-motion`. Convergence this tight suggests the task
+(image + short brief) is well within all three frontier models' reach; the
+separation is in execution polish, not comprehension.
+
+**The headline is cost, not quality.** At leveled-ish quality (Kimi's open score
+20 vs Fable's 21), **Kimi delivered for ~$4.16 of real money vs Fable's ~$35
+API-equivalent and Codex's ~$9.59 API-equivalent.** Two heavy caveats keep this
+honest:
+1. The units differ (see the two-yardsticks table). Only Kimi's figure is real
+   spend; Fable's and Sol's are API-equivalent conversions of subscription
+   quota. The apples-to-apples € for Fable/Sol needs their weekly-quota deltas,
+   still TBD.
+2. Kimi's "MAX" effort is unverifiable and its harness differs (`--safe-mode`
+   but `ENABLE_TOOL_SEARCH=false`), and `measure.py` underestimates its token
+   cost ~2.4× because Moonshot doesn't report cache writes. The real bill is the
+   only trustworthy Kimi number.
+
+**Methodology lessons banked for the next experiment:**
+- A third-party Anthropic-compatible endpoint (Kimi via Moonshot) drops into
+  Claude Code cleanly, but its logged cost is a large underestimate — always
+  reconcile against the provider's bill.
+- `--safe-mode` is the right isolation for a clean model comparison and for
+  keeping personal memory off a third-party API.
+- Keep experiment meta (SETUP, protocol) OUT of the build cwd; the model reads
+  it and it's a confound (cost us the first Kimi run).
+- Port→model mapping from launch order is unreliable — attribute running dev
+  servers by their `<title>`, not the port. Sol's server wasn't even up.
+
+## Status: CLOSED (2026-07-17)
+
+Cost measured, three builds reviewed, rubric scored. Open follow-ups, none
+blocking: Fable/Sol weekly-quota deltas for real €; Codex auto-review row;
+Kimi's WhatsApp contact method; an independent mobile-resize pass.

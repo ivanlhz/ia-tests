@@ -80,24 +80,31 @@ installed CLIs (Claude Code, Codex, Gemini CLI, OpenCode) and composes the same
 design harness for all of them. Protocol in [`PROTOCOL-OD.md`](PROTOCOL-OD.md);
 results will be added here and to the article.
 
-## Next: experiment 3 (Fable 5 vs GPT-5.6 Sol vs Kimi K3)
+## Experiment 3 (2026-07-17): Fable 5 vs GPT-5.6 Sol vs Kimi K3
 
 Bakery landing from **a reference image + a short brief**, not a surgical spec:
 exp. 1 measured following instructions, this one measures interpreting a job.
-Code, SEO, copy and animation are evaluated with a hybrid rubric (verifiable
-closed block + blind-judged open block). The stack is left free (framework,
-animation library and styling are the model's call, and the choice is scored).
+Free stack (all three independently chose **Astro + GSAP, no React**), hybrid
+rubric (verifiable closed block + judged open block).
 
-Two methodological novelties:
+| | Fable 5 (Migaja) | Kimi K3 (Miga) | GPT-5.6 Sol (Miga Mía) |
+|---|---|---|---|
+| Closed /22 | 21 | 21 | 19.5 |
+| Open /25 | 21 | 20 | 15 |
+| Cost | $35.09 (API-eq.) | **~$4.16 real** | $9.59 (API-eq.) |
 
-- **Kimi K3 runs inside Claude Code** (endpoint compatible with Anthropic's
-  Messages API), so Fable vs K3 isolates the model with an identical harness,
-  while Codex still measures harness + model. Two distinct questions, and the
-  table keeps them apart.
-- **Kimi bills per token**, so for the first time there's a € that isn't a
-  conversion. It serves as an anchor to sanity-check the quota calibrations.
+Findings: **Fable ≈ Kimi > Sol** on quality (Fable best reference fidelity,
+Kimi best polish/responsive, Sol weakest). All three "understood" the Spanish
+brief — same *miga* branding, full SEO, alt text, `prefers-reduced-motion`. The
+headline is **cost**: near-equal quality, but Kimi's real spend (~$4.16) vs
+Fable's API-equivalent $35. Caveats matter — the units differ (only Kimi is real
+money), Kimi's effort isn't verifiable, and `measure.py` underestimates Kimi
+~2.4× because Moonshot doesn't report cache writes. Full scoring, methodology
+lessons and evidence boundaries in [`PROTOCOL-BAKERY.md`](PROTOCOL-BAKERY.md).
 
-Protocol in [`PROTOCOL-BAKERY.md`](PROTOCOL-BAKERY.md).
+Two novelties banked: **Kimi K3 runs inside Claude Code** (Anthropic-compatible
+endpoint), isolating the model on an identical harness; and **Kimi bills per
+token**, giving the first non-converted € in the bench.
 
 ## Author
 

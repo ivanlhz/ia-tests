@@ -1,0 +1,15 @@
+{
+  "_comment": "Config de la pasada de Kimi K3 (exp. 3). Enruta Claude Code al endpoint compatible con la Messages API de Anthropic de Moonshot. NO METER LA API KEY AQUI: este fichero se commitea y el repo es publico. La key va en settings.local.json (gitignoreado). Ver SETUP.md.",
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.moonshot.ai/anthropic",
+    "ANTHROPIC_MODEL": "kimi-k3",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "kimi-k3",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "kimi-k3",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "kimi-k3",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "kimi-k3",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "kimi-k3",
+    "ENABLE_TOOL_SEARCH": "false",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1048576",
+    "CLAUDE_CODE_EFFORT_LEVEL": "max"
+  }
+}

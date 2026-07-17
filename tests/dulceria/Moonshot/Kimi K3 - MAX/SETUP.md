@@ -16,26 +16,37 @@ la única fila del experimento con un € no discutible.
 3. `cd` a este directorio. La sesión entera ocurre aquí: `measure.py` filtra
    por `cwd`, así que lanzar desde otro sitio invalida la medición.
 
-## Lanzar (PowerShell, solo esta sesión)
+## Lanzar
+
+La config vive en `.claude/settings.json` (en este mismo directorio), así que
+**no hay que exportar nada a mano**. Claude Code no lee ficheros `.env`; el
+equivalente nativo es el bloque `env` de settings, y además queda acotado a
+este directorio: la config de Kimi no puede contaminar la pasada de Fable.
+
+Reparto de ficheros, que importa porque **este repo es público**:
+
+| Fichero | Contenido | Git |
+|---|---|---|
+| `.claude/settings.json` | base URL, modelo, flags. Nada secreto | **Se commitea** (es reproducibilidad) |
+| `.claude/settings.local.json` | **solo la API key** | **Gitignoreado.** Nunca lo commitees |
+
+`settings.local.json` tiene más precedencia y se fusiona sobre el compartido.
+
+Un único paso previo:
 
 ```powershell
-$env:ANTHROPIC_BASE_URL           = "https://api.moonshot.ai/anthropic"
-$env:ANTHROPIC_AUTH_TOKEN         = "<TU_API_KEY>"
-$env:ANTHROPIC_MODEL              = "kimi-k3"
-$env:ANTHROPIC_DEFAULT_OPUS_MODEL = "kimi-k3"
-$env:ANTHROPIC_DEFAULT_SONNET_MODEL = "kimi-k3"
-$env:ANTHROPIC_DEFAULT_HAIKU_MODEL  = "kimi-k3"
-$env:ANTHROPIC_DEFAULT_FABLE_MODEL  = "kimi-k3"
-$env:CLAUDE_CODE_SUBAGENT_MODEL     = "kimi-k3"
-$env:ENABLE_TOOL_SEARCH             = "false"    # el endpoint no lo soporta
-$env:CLAUDE_CODE_AUTO_COMPACT_WINDOW = "1048576" # contexto 1M de K3
-$env:CLAUDE_CODE_EFFORT_LEVEL        = "max"
+copy .claude\settings.local.json.example .claude\settings.local.json
+# editar y poner la key de https://platform.kimi.ai
+```
 
+Y a partir de ahí, desde ESTE directorio:
+
+```powershell
 claude
 ```
 
-Variables de entorno del proceso, NO `setx`: no queremos que la próxima sesión
-de Fable arranque contra Moonshot por accidente.
+El `cwd` es la clave de medición (`measure.py` filtra por él) y también lo que
+hace que estas settings se carguen. Lanzar desde otro sitio rompe las dos cosas.
 
 ## Verificar que de verdad es Kimi
 
@@ -68,12 +79,30 @@ Tres capas, de más débil a más fuerte:
    que no depende de que nadie reporte el string correcto, y de paso calibra
    el `$` de `measure.py` contra la factura.
 
-### Pre-flight recomendado (cuesta céntimos)
+### Pre-flight OBLIGATORIO (cuesta céntimos)
 
-Antes de la pasada real, sesión desechable en un directorio temporal (NO en
-este: contaminaría el `cwd` que mide `measure.py`). Un "hola" basta. Luego
-`whichmodel.py <ese-dir>`. Si dice `kimi-k3`, el entorno está bien y ya puedes
-gastar la pasada buena.
+Con settings de proyecto hay una incógnita concreta que resolver: **este
+directorio es un subdirectorio del repo `ia-tests`**, y la documentación
+oficial no deja claro si Claude Code carga `.claude/settings.json` desde el
+cwd o solo desde la raíz del repo. Tampoco está documentada sin ambigüedad la
+precedencia entre variables reales del shell y el bloque `env`. Las dos se
+resuelven en 30 segundos y ninguna merece que te juegues la pasada buena.
+
+Antes de la pasada real: copia este directorio a uno temporal FUERA del repo
+(si `.claude/settings.json` solo cargara desde la raíz de un repo, hazlo `git
+init`), lanza `claude`, di "hola", sal, y:
+
+```
+uv run python whichmodel.py <ese-dir-temporal>
+```
+
+- Dice `kimi-k3` -> las settings cargan desde el cwd. Adelante.
+- Dice `claude-*` -> NO cargan desde aquí. Plan B: exportar las variables a
+  mano en la terminal antes de `claude` (variables del proceso, **nunca**
+  `setx`: persistirlas haría que tu próxima sesión de Fable pegase a Moonshot).
+
+Anota cuál de los dos fue: es una nota metodológica del experimento, no un
+detalle de fontanería.
 
 ## El prompt
 

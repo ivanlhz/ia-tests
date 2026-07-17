@@ -4,3 +4,10 @@ dist/
 *.tsbuildinfo
 .env
 .agents/
+
+# Settings LOCALES de Claude Code: aqui viven las API keys (p. ej. la de
+# Moonshot para la pasada de Kimi). Este repo es PUBLICO: que no se escape.
+# Las settings compartidas (.claude/settings.json) SI se commitean: son
+# config no secreta y parte de la reproducibilidad del experimento.
+.claude/settings.local.json
+**/.claude/settings.local.json

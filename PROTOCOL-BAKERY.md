@@ -190,7 +190,11 @@ Still open:
       Check after the real build run (the "hi" session is too small to tell).
 - [ ] **Vision.** The pre-flight was text-only. Before the real run, attach
       `reference.jpg` and have K3 describe the design. If it can't, the endpoint
-      isn't receiving the image and the whole image+brief premise is void.
+      isn't receiving the image and the whole image+brief premise is void. Do
+      this in a **throwaway session, NOT the build session** — the build session
+      must start with brief+image and nothing before it. Either a short session
+      in this cwd (delete/ignore its log afterwards) or a copy of this directory
+      —`.claude` included, or routing won't apply—in a temp dir outside the repo.
 - [ ] `ENABLE_TOOL_SEARCH=false` is mandatory on Kimi: the harness is NOT
       identical to Fable's. Note whether that changes input consumption.
 - [ ] The pre-flight "hi" ran in the real measured cwd, so session `4b6645ef` is

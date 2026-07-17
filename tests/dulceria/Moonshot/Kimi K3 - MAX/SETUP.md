@@ -37,11 +37,43 @@ claude
 Variables de entorno del proceso, NO `setx`: no queremos que la próxima sesión
 de Fable arranque contra Moonshot por accidente.
 
-## Verificar ANTES del primer prompt
+## Verificar que de verdad es Kimi
 
-`/status` tiene que mostrar el base URL de Moonshot y `kimi-k3`. Si sigue
-apuntando a Anthropic, **aborta**: estarías midiendo Fable y apuntándolo como
-Kimi.
+**El modo de fallo peligroso no es que falle: es que funcione.** Si
+`ANTHROPIC_BASE_URL` no se aplica (typo, terminal equivocada, variable no
+exportada), Claude Code NO da error: cae a la suscripción Max y sirve Fable u
+Opus. Apuntas la pasada como Kimi y el dato queda envenenado sin señal alguna.
+
+**Preguntarle al modelo no vale.** El system prompt de Claude Code dice "You
+are Claude Code, Anthropic's official CLI", así que K3 contestará que es Claude
+con toda sinceridad. Es la comprobación que todo el mundo hace y la única
+que no prueba nada.
+
+Tres capas, de más débil a más fuerte:
+
+1. **`/status` antes del primer prompt.** Debe mostrar el base URL de Moonshot
+   y `kimi-k3`. Es config, no prueba de quién sirvió la respuesta, pero pilla
+   casi todos los errores. Si apunta a Anthropic, **aborta**.
+
+2. **El JSONL de sesión** (fuente de verdad: es lo que reportó la API que
+   respondió, y lo que lee `measure.py`). Desde `ia-tests`:
+
+   ```
+   uv run python whichmodel.py dulceria
+   ```
+
+   Si no dice `kimi-k3`, la pasada no vale. Repetir.
+
+3. **El saldo de Moonshot.** Si bajó, respondió Moonshot. Es la única prueba
+   que no depende de que nadie reporte el string correcto, y de paso calibra
+   el `$` de `measure.py` contra la factura.
+
+### Pre-flight recomendado (cuesta céntimos)
+
+Antes de la pasada real, sesión desechable en un directorio temporal (NO en
+este: contaminaría el `cwd` que mide `measure.py`). Un "hola" basta. Luego
+`whichmodel.py <ese-dir>`. Si dice `kimi-k3`, el entorno está bien y ya puedes
+gastar la pasada buena.
 
 ## El prompt
 

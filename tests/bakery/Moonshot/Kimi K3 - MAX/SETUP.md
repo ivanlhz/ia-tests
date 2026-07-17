@@ -96,13 +96,19 @@ Three layers, weakest to strongest:
    almost every error. If it points to Anthropic, **abort**.
 
 2. **The session JSONL** (source of truth: it's what the API that responded
-   reported, and what `measure.py` reads). From `ia-tests`:
+   reported, and what `measure.py` reads). `whichmodel.py` is stdlib-only, so
+   it needs no `uv` and runs from any cwd with an absolute path. You can run it
+   right inside the live Kimi session with the `!` prefix (a built-in, so it
+   survives `--safe-mode`) — it then reads the log of the very session you're
+   in:
 
    ```
-   uv run python whichmodel.py bakery
+   ! python "C:\Users\ivanl\develop\2026\ia-tests\whichmodel.py" bakery
    ```
 
-   If it doesn't say `kimi-k3`, the run doesn't count. Repeat.
+   (use `py` instead of `python` if the former isn't on PATH). Run it AFTER the
+   model's first reply — the `model` field only lands in the log once it has
+   answered. If it doesn't say `kimi-k3`, the run doesn't count. Repeat.
 
 3. **The Moonshot balance.** If it dropped, Moonshot answered. It's the only
    proof that doesn't depend on anyone reporting the right string, and it also
@@ -122,7 +128,7 @@ Before the real run: copy this directory to a temporary one OUTSIDE the repo
 `claude --safe-mode`, say "hi", exit, and:
 
 ```
-uv run python whichmodel.py <that-temp-dir>
+! python "C:\Users\ivanl\develop\2026\ia-tests\whichmodel.py" <that-temp-dir>
 ```
 
 - Says `kimi-k3` -> settings load from the cwd. Go ahead.

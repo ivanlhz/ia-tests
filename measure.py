@@ -23,6 +23,15 @@ PRICES = {
     "claude-opus-4-8":           dict(inp=5.0,  out=25.0, cr=0.5, cw5=6.25, cw1h=10.0),
     "claude-sonnet-5":           dict(inp=2.0,  out=10.0, cr=0.2, cw5=2.5,  cw1h=4.0),
     "claude-haiku-4-5-20251001": dict(inp=1.0,  out=5.0,  cr=0.1, cw5=1.25, cw1h=2.0),
+    # Kimi K3 via Moonshot's Anthropic-compatible endpoint (exp. 3). Runs on the
+    # Claude Code binary with ANTHROPIC_BASE_URL pointed elsewhere, so its logs
+    # land in ~/.claude/projects like any other session and need no new reader.
+    # UNLIKE every other row here, this one is billed per token: its $ is REAL
+    # money, not API-equivalent. Verified 2026-07: 3/15, cache hit 0.30, flat
+    # across the 1M context. No cache-write surcharge is documented (Anthropic
+    # charges 1.25x/2x), so writes are billed at plain input price -> verify
+    # against the Moonshot balance on the first pass. See PROTOCOL-DULCERIA.md.
+    "kimi-k3":                   dict(inp=3.0,  out=15.0, cr=0.3, cw5=3.0,  cw1h=3.0),
 }
 
 # OpenAI list prices (verified 2026-07: Sol 5/30, Terra 2.50/15, Luna 1/6;
@@ -186,7 +195,10 @@ print("  ".join("-" * w for w in widths))
 for row in table:
     print("  ".join(v.ljust(w) for v, w in zip(row, widths)))
 print("\nNota: input/output NO son comparables entre proveedores (tokenizers distintos).")
-print("Ambos lados van por suscripcion: 'cost' es coste API EQUIVALENTE, no dinero real.")
+print("'cost' NO significa lo mismo en todas las filas:")
+print("  - Claude y Codex van por suscripcion -> es coste API EQUIVALENTE, no dinero real.")
+print("  - kimi-k3 va por API de pago -> ESE $ SI ES DINERO REAL gastado.")
+print("No sumes la columna entre proveedores.")
 print("quota_5h/quota_wk: % de las ventanas 5h/semanal de Codex tras la sesion (acumulado de la")
 print("ventana, no delta de la tarea: resta el valor previo). En Claude, apunta /usage a mano.")
 print("eur/tarea = delta_semanal x (precio mensual / 4.33) -> ver PROTOCOL.md.")

@@ -29,10 +29,12 @@ reglas y calibración cuota-dólares en [`PROTOCOL.md`](PROTOCOL.md).
 ```
 PROTOCOL.md               Reglas del experimento 1 + checklist + resultados
 PROTOCOL-OD.md            Protocolo del experimento 2 (vía Open Design)
+PROTOCOL-DULCERIA.md      Protocolo del experimento 3 (Fable 5 vs Sol vs Kimi K3)
 measure.py                Medición read-only desde los logs de Claude Code y Codex
-tests/landing/prompt.md   La spec congelada de la tarea (se pega íntegra, sin editar)
+tests/landing/prompt.md   La spec congelada del exp. 1 (se pega íntegra, sin editar)
 tests/landing/Claude/     Código generado por cada modelo de Anthropic
 tests/landing/OpenAI/     Código generado por cada modelo de OpenAI
+tests/dulceria/           Exp. 3: brief.md + reference.jpg congelados y un dir por modelo
 ```
 
 Cada experimento vive en su directorio bajo `tests/`; el del experimento 2
@@ -65,6 +67,9 @@ Conversión de cuota a euros:
 - Los logs de Codex no separan cache writes: su coste API equivalente está
   ligeramente subestimado.
 - Modelos, precios y límites de cuota cambian; los números tienen fecha.
+- "€ de cuota por tarea" solo es la unidad honesta mientras TODOS los lados van
+  por suscripción. En el experimento 3 entra Kimi K3, que factura por token: su
+  € es real y el de los otros dos es una conversión. No son la misma vara.
 
 ## Próximo: experimento 2 (Open Design)
 
@@ -73,6 +78,24 @@ Misma spec lanzada a varios modelos a través de
 CLIs instalados (Claude Code, Codex, Gemini CLI, OpenCode) y compone el mismo
 harness de diseño para todos. Protocolo en [`PROTOCOL-OD.md`](PROTOCOL-OD.md);
 los resultados se irán añadiendo aquí y al artículo.
+
+## Próximo: experimento 3 (Fable 5 vs GPT-5.6 Sol vs Kimi K3)
+
+Landing de dulcería a partir de **una imagen de referencia + un brief corto**,
+no de una spec quirúrgica: el exp. 1 medía seguir instrucciones, este mide
+interpretar un encargo. Se evalúa código, SEO, copy y animación con rúbrica
+híbrida (bloque cerrado verificable + bloque abierto juzgado a ciegas).
+
+Dos novedades metodológicas:
+
+- **Kimi K3 corre dentro de Claude Code** (endpoint compatible con la Messages
+  API de Anthropic), así que Fable vs K3 aísla el modelo con harness idéntico,
+  mientras que Codex sigue midiendo harness + modelo. Son dos preguntas
+  distintas y la tabla las separa.
+- **Kimi factura por token**, así que por primera vez hay un € que no es una
+  conversión. Sirve de ancla para contrastar las calibraciones de cuota.
+
+Protocolo en [`PROTOCOL-DULCERIA.md`](PROTOCOL-DULCERIA.md).
 
 ## Autor
 
